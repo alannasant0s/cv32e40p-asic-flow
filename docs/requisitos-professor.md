@@ -33,6 +33,7 @@ dúvida).
 | R14 | Com a biblioteca certa, 8 ns é um clock folgado: nenhuma célula é lenta para ele. A frequência de 125 MHz é menos da metade da frequência de referência da documentação do PDK | 2026-11-13 | mensagem | estudo E01 |
 | R15 | Não há metas de PPA (potência, desempenho, área): o requisito é que tudo funcione | 2026-10-27 | mensagem | critérios de aceite |
 | R16 | No GitHub só vão scripts, relatórios e logs; nunca arquivos do PDK | 2026-10-27 | mensagem | `AGENTS.md`; `.gitignore` |
+| R17 | Os atrasos de entrada e saída do SDC (80 % e 60 %, do exemplo do OpenHW) têm que ser refeitos e adequados ao PDK da SAED32 | 2026-11-23 | reunião | estudo E04; ADR-007 |
 
 Sobre o R16: relatórios e logs das rodadas podem ser versionados, desde que
 não carreguem conteúdo do PDK (bibliotecas, arquivos de tecnologia, runsets,
@@ -60,6 +61,7 @@ A entrega da síntese lógica precisa ter:
 
 - Enviadas em 2026-11-18 (resposta em 19/11: o professor marcou reunião para segunda, 23/11, para esclarecer as perguntas): onde termina a "síntese
   lógica" no nosso fluxo, diante das violações elétricas (E03); que ambiente
-  supor para a memória e o barramento nos atrasos de E/S (E04).
+  supor para a memória e o barramento nos atrasos de E/S (E04). Na reunião
+  de 23/11: atrasos de E/S a refazer de acordo com o PDK da SAED32 (R17).
 - A levar: que margens ele considera adequadas (E08); liberar TIEH/TIEL na
   síntese (ADR-010).

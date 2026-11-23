@@ -6,10 +6,12 @@ polo UFCG (trilha de Physical Design), 2026.
 **Leia isto primeiro ao retomar o trabalho** (pessoa ou IA). Atualize no fim de
 cada sessão, no mesmo commit das mudanças.
 
-Última atualização: 2026-11-19.
+Última atualização: 2026-11-23.
 
 ## Onde estamos
 
+- **Reunião com o professor (2026-11-23):** os atrasos de entrada e saída do SDC (80 % e 60 %, do exemplo do OpenHW) **têm que ser refeitos e adequados ao PDK da SAED32** (R17, estudo E04). Os scripts ainda usam os valores antigos; a
+  rodada de 17/11 vale como referência até a rodada nova.
 - O repositório começa com os scripts do fluxo prontos (simulação, lint, NDM,
   síntese `01` a `03`, físico `04` a `09`, Formality), o método de trabalho, os
   critérios de aceite, as decisões vigentes e os estudos E01 a E10.
@@ -52,11 +54,11 @@ cada sessão, no mesmo commit das mudanças.
 2. **Mensagem ao professor enviada (2026-11-18)**, com os prints do resumo de
    timing e da folga registrador → registrador. Perguntas: manter ou mudar os
    atrasos de entrada e saída (E04) e onde corrigir as violações elétricas
-   (E03). **Resposta em 19/11:** o professor marcou **reunião para
-   segunda, 23/11**, para esclarecer as perguntas. Preparar a reunião com
-   explicação simples e dados medidos (E04: efeito dos atrasos de E/S na
-   folga). Margens e CRPR (E08) e TIEH/TIEL ficam para
-   depois, se ele não comentar.
+   (E03). **Reunião em 23/11:** atrasos de E/S a refazer de acordo com o
+   PDK da SAED32 (R17). Próximo: estudo E04, seção "Orientação do professor
+   (23/11)": achar no PDK o que define o tempo de quem fica fora do bloco,
+   propor os valores com fonte e mostrar à dupla antes de mudar o SDC.
+   `TODO(verify)`: o que ele disse sobre E03, E08 e TIEH/TIEL.
 3. Conferências de 18/11 feitas (03.5, 03.6, 03.7 cumpridos; potência nos
    três corners). Etapa 2 concluída (18/11): simulação e lint passaram (`docs/sim-vcs.md`,
    `docs/lint.md`).
@@ -91,7 +93,7 @@ Depois: etapas 1 (entender o processador) a 6 (entrega da síntese).
 |---|---|---|
 | Corners (ss 0,95 V) | aplicado; a dupla prova no estudo E01 | ADR-006, E01 |
 | Inserção automática de clock gating | desligada no `03` (bloco 3.0b, fonte: `man set_clock_gating_objects`); conferida na rodada de 17/11 (1 clock gate, o do RTL; 03.9 cumprido); falta entender a potência no E06 | ADR-009, E06 |
-| Atrasos de E/S do SDC | premissa em estudo; pergunta enviada em 18/11; resposta em 19/11: o professor marcou reunião para segunda, 23/11, para esclarecer as perguntas | ADR-007, E04 |
+| Atrasos de E/S do SDC | professor (23/11): refazer e adequar ao PDK da SAED32 (R17); valores novos em estudo | ADR-007, E04 |
 | Violações elétricas na síntese | proposta (relatar na síntese, zero no 06; critérios 03.3 e 06.4) enviada em 18/11; resposta em 19/11: o professor marcou reunião para segunda, 23/11, para esclarecer as perguntas | E03 |
 | Margens (derate, incerteza) | medir e perguntar ao professor | ADR-008, E08 |
 | TIEH/TIEL liberadas no `03` | levar como pergunta ao professor | ADR-010 |

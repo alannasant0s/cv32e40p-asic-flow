@@ -2,7 +2,7 @@
 
 **Pergunta:** os atrasos de entrada e saída (`set_input_delay`/`set_output_delay`) do nosso SDC são uma premissa razoável para um clock de 8 ns?
 **Nível:** avançada. O orçamento de E/S é o que o bloco promete a quem vai usá-lo. Levar ao professor com o estudo e com alternativas.
-**Situação:** aberto
+**Situação:** em andamento. Orientação do professor (23/11): refazer os atrasos de E/S de acordo com o PDK da SAED32 (R17)
 
 ## Por que este estudo existe
 
@@ -78,6 +78,33 @@ feche com folga. Este estudo mede o efeito e prepara a pergunta ao professor.
    que viola; (b) supor uma memória síncrona com atraso fixo X ns (justificar
    X); (c) outra fração justificada. "Qual ambiente devemos supor?"
 
+## Orientação do professor (23/11)
+
+Os 80 % e 60 % têm que ser refeitos e adequados ao PDK da SAED32 (R17).
+
+O que já sabemos: o cabeçalho do SDC do upstream diz que ele é um exemplo
+("Example synthesis constraints"), escrito para 200 MHz, e que "the clock
+period and input/output delays are technology and project dependent and
+are expected to be adjusted as needed". Ou seja, os valores nunca foram da
+SAED32.
+
+Próximos passos (a dupla roda e confere):
+
+1. Ver o que o PDK tem que represente quem fica fora do bloco: memórias
+   (SRAM), células de E/S ou só as células lógicas.
+   `TODO(verify)`: `ls $PDK/lib/` e a documentação de cada pasta.
+2. Se houver memória: ler no documento dela o tempo de acesso (o dado
+   sai quanto tempo depois do clock) e o tempo de setup (o dado precisa
+   chegar quanto tempo antes), por corner. Isso dá o atraso de entrada
+   (dado lido da memória) e o de saída (endereço e dado escritos nela).
+3. Se não houver: propor uma regra a partir das células da biblioteca
+   (por exemplo, um flip-flop do outro lado mais alguns estágios de
+   lógica), com a conta escrita.
+4. Como o SDC é lido em cada cenário, o atraso pode ser diferente em
+   cada corner. Decidir se usa um valor por corner ou o pior.
+5. Escrever a proposta com fonte (documento, página, tabela) e os dois
+   autores concordarem antes de mudar o SDC.
+
 ## Resultado anotado
 
 | Rodada | Quem rodou | entrada→reg ss / tt / ff | reg→saída ss / tt / ff | entrada→saída | Observação |
@@ -90,5 +117,6 @@ feche com folga. Este estudo mede o efeito e prepara a pergunta ao professor.
 
 ## Decisão
 
-Depende da resposta do professor. Não mudar o SDC antes disso (o SDC tem um
-aviso nesse sentido). Decisão sobre o SDC em `docs/decisions.md`.
+Orientação do professor (23/11): refazer de acordo com o PDK da SAED32.
+Os valores novos dependem dos passos acima; não mudar o SDC antes de a
+dupla concluir a proposta com fonte. Decisão sobre o SDC em `docs/decisions.md`.

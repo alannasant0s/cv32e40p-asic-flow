@@ -137,7 +137,7 @@ módulos. Nos relatórios, dizer "flat abaixo do core_i".
 
 ## ADR-007: SDC
 
-- **Status:** em estudo (atrasos de E/S: E04; margens: E08)
+- **Status:** em estudo (atrasos de E/S: E04; margens: E08). Orientação do professor em 23/11: refazer os atrasos de E/S de acordo com o PDK da SAED32 (R17); até lá, os valores abaixo continuam nos scripts
 - **Fonte primária:** SDC de exemplo do upstream
   (`third_party/cv32e40p/constraints/cv32e40p_core.sdc`, Solderpad 2.0)
 - **Estudo:** `docs/estudos/E04-orcamento-es.md`, `docs/estudos/E08-margens.md`
