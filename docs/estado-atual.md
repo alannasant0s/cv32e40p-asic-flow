@@ -6,9 +6,33 @@ polo UFCG (trilha de Physical Design), 2026.
 **Leia isto primeiro ao retomar o trabalho** (pessoa ou IA). Atualize no fim de
 cada sessão, no mesmo commit das mudanças.
 
-Última atualização: 2026-11-23.
+Última atualização: 2026-12-03.
 
 ## Onde estamos
+
+- **Alanna, leia: mudanças de 2026-12-02/03 (Apolonio).**
+  1. **Atrasos de E/S do SDC mudaram** (decisão da dupla, ADR-007 em
+     `docs/decisions.md`): `in_delay_irq` 50 % → 20 %, `in_delay_obi`
+     80 % → 20 %, `out_delay_obi` 60 % → 20 %, `out_delay_other` 60 % → 20 %.
+     Valores escolhidos a dedo pela dupla (escolha própria), sem estudo
+     nem fonte primária por enquanto.
+  2. **Comentários removidos dos scripts** para deixar só o código:
+     `tool_data/fc/*.tcl`, `tool_data/fm/fm.tcl`, `tool_data/lint/lint.tcl`,
+     `tool_data/vcs/Makefile`, `tool_data/vcs/dump.tcl`,
+     `constraints/cv32e40p_baseline.sdc`, `rtl/cv32e40p_clock_gate_saed32.sv`,
+     `scripts/fc/bloco.tcl`, `scripts/fc/drc_por_celula.tcl`. A lógica não
+     mudou. Ficaram: as marcas `### BLOCO x.y` (usadas pelo `bloco 1.2`), as
+     linhas `# CONFERIR`/`# PRINT`, o aviso de licença do SDC e os `##` do
+     Makefile. As explicações antigas continuam no histórico do Git:
+     `git show 95fe6fb:<arquivo>`. O `scripts/docs/gera_passo_a_passo.py`
+     usava esses comentários; se for rodado de novo, o passo a passo sai mais
+     curto.
+  3. **Os scripts leem a PDK por links simbólicos** (decisão da dupla,
+     ADR-016): `tech/`, `db/` e `lef/` na raiz do clone. Antes de rodar o
+     fluxo, crie os links uma vez no seu clone, no servidor:
+     `DRY=1 local/setup_pdk_links.sh local/lista_pdk.txt` (confira a saída) e
+     depois sem o `DRY=1`; `find . -xtype l` não pode imprimir nada. O script e
+     a lista não estão no Git: o Apolonio passa por fora.
 
 - **Reunião com o professor (2026-11-23):** os atrasos de entrada e saída do SDC (80 % e 60 %, do exemplo do OpenHW) **têm que ser refeitos e adequados ao PDK da SAED32** (R17, estudo E04). Os scripts ainda usam os valores antigos; a
   rodada de 17/11 vale como referência até a rodada nova.

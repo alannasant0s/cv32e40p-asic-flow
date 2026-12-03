@@ -148,7 +148,7 @@ módulos. Nos relatórios, dizer "flat abaixo do core_i".
 | Item | Valor hoje |
 |---|---|
 | Base | derivado do SDC do upstream, mantendo a atribuição |
-| Atrasos de E/S | os do upstream, como fração do período: entradas OBI 80 %, saídas OBI 60 %, IRQ 50 % entrada / 25 % saída, entradas quase estáticas e demais entradas 10 %, demais saídas 60 %, `core_sleep_o` 25 %. Justificativa qualitativa: as entradas OBI chegam tarde pelo protocolo. É uma **premissa declarada** sobre o resto do chip, em estudo |
+| Atrasos de E/S | como fração do período: entradas OBI 20 %, saídas OBI 20 %, IRQ 20 % entrada / 25 % saída, entradas quase estáticas e demais entradas 10 %, demais saídas 20 %, `core_sleep_o` 25 %. Decisão da dupla em 2026-12-02 (ver a tabela abaixo) |
 | Entradas quase estáticas | atraso de 10 %, sem `false_path` (continuam checadas) |
 | Incerteza do clock | antes do CTS: setup 0,30 ns, hold 0,10 ns; depois do CTS: 0,15 / 0,05 ns (`07_cts.tcl`) |
 | Ambiente | transição de entrada 0,10 ns; carga de saída 5 fF; transição do clock ideal 0,10 ns |
@@ -158,6 +158,22 @@ módulos. Nos relatórios, dizer "flat abaixo do core_i".
 O SDC é lido com `source` em **cada** cenário (os atrasos de E/S valem por
 cenário). Avisos TIM-010 em bits que o RTL não usa (por exemplo
 `boot_addr_i[1:0]`, bits de `irq_i` fora do `IRQ_MASK`) são esperados.
+
+### Mudança de 2026-12-02: atrasos de E/S
+
+Decisão nossa (Alanna Santos e Apolonio Neto), em resposta ao R17.
+
+| Arquivo | Parâmetro | Antes (Git) | Agora (T = 8 ns) | Impacto esperado |
+|---|---|---|---|---|
+| `constraints/cv32e40p_baseline.sdc` | `in_delay_irq` | 0,50 × T (4,0 ns) | 0,20 × T (1,6 ns) | setup das entradas de IRQ alivia; hold dessas entradas um pouco mais justo |
+| `constraints/cv32e40p_baseline.sdc` | `in_delay_obi` | 0,80 × T (6,4 ns) | 0,20 × T (1,6 ns) | maior folga de setup nas entradas OBI; menos upsizing, tende a menos área e potência |
+| `constraints/cv32e40p_baseline.sdc` | `out_delay_obi` | 0,60 × T (4,8 ns) | 0,20 × T (1,6 ns) | setup das saídas OBI alivia; hold das saídas mais exigente |
+| `constraints/cv32e40p_baseline.sdc` | `out_delay_other` | 0,60 × T (4,8 ns) | 0,20 × T (1,6 ns) | idem, nas demais saídas |
+
+- **Motivo:** valores escolhidos a dedo pela dupla (escolha própria), sem
+  estudo nem fonte primária por enquanto; o E04 ainda não foi concluído
+- **Decidido por:** Alanna Santos, Apolonio Neto
+- **Rascunhado com:** Claude Code
 
 ---
 
@@ -271,3 +287,32 @@ gráficos (pandas) rodam no Windows (`requirements-analysis.txt`).
   extensões proibidas e arquivos acima de 5 MB (ative com
   `git config core.hooksPath .githooks`).
 - Commits com o e-mail "noreply" do GitHub.
+
+---
+
+## ADR-016: PDK lida por links simbólicos dentro do projeto
+
+- **Status:** vigente (2026-12-03)
+- **Fonte primária:** orientação do professor sobre a organização das pastas
+  (data: [preencher])
+- **Nível:** júnior
+- **Decidido por:** Alanna Santos, Apolonio Neto
+- **Rascunhado com:** Claude Code
+
+Os scripts não apontam mais para a pasta da PDK no servidor. Cada arquivo da
+PDK que o fluxo usa tem um link simbólico numa pasta do projeto, por tipo, e os
+scripts leem desse link:
+
+| Pasta | Links (só a família HVT) | Quem usa |
+|---|---|---|
+| `tech/` | `.tf`, os três `.tluplus` (Cmax, nominal, Cmin), o `.map`, o runset `.rs` do DRC e o `.gds` das células | `00_tech_setup.tcl`, `08_route.tcl`, `09_finish.tcl`, `create_ndm.tcl` |
+| `db/` | os quatro `.db` da HVT (ss 125 °C, tt, ff, ss −40 °C) | `create_ndm.tcl`, `fm.tcl` |
+| `lef/` | o `.lef` das células HVT | `create_ndm.tcl` |
+
+- Nada é copiado: o link só aponta para o arquivo da PDK.
+- Os links são criados em cada clone pelo `local/setup_pdk_links.sh`, com a
+  lista `local/lista_pdk.txt`. Os dois ficam fora do Git (`local/` no
+  `.gitignore`) e são passados entre a dupla por fora. As extensões dos links
+  já estão no `.gitignore`, então eles nunca sobem.
+- Sem os links, os scripts param com "arquivo não encontrado".
+- A NDM continua gerada em `ndm_lib/` pelo `create_ndm.tcl` (não é link).

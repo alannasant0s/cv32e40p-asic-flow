@@ -148,3 +148,6 @@ results/metricas_long.csv
 # Retrato do servidor gerado por "make probe" (scripts/env_probe.sh): máquina,
 # caminhos e licenças. Fica só local; nunca vai para o repositório.
 docs/server-env.md
+
+# Arquivos locais (script e lista dos links da PDK); nunca sobem
+local/

@@ -1,38 +1,11 @@
-# scripts/fc/drc_por_celula.tcl — em que célula cai cada erro de DRC do ICV
-# Autores: Alanna Santos e Apolonio Neto. Projeto da dupla na residência CI Expert,
-# polo UFCG (trilha de Physical Design), 2026.
-#
-# O QUE FAZ: lê o arquivo de texto do IC Validator (*.LAYOUT_ERRORS), pega as
-# caixas de UMA regra (padrão: M1.S.1), junta as caixas vizinhas na mesma
-# altura (o ICV corta um erro em 3 pedaços) e, para cada local, mostra:
-#   - a célula que está ali (tipo, nome, orientação);
-#   - a posição do erro DENTRO da célula (dx, dy a partir do canto da célula);
-#   - os pinos da célula que encostam no erro;
-#   - as vias e os fios de M1 que encostam no erro (com a rede).
-# No fim, um resumo: quantos erros por tipo de célula e por pino, comparado
-# com quantas instâncias daquele tipo existem no bloco.
-#
-# POR QUE: se os erros se concentram num tipo de célula (ou num pino), dá para
-# tratar só as instâncias daquela célula em vez de mexer no roteador inteiro
-# (ver docs/estudos/E05-or2x1.md).
-#
-# COMO USAR (no fc_shell / GUI, com o bloco certo aberto, ex. _route):
-#   set drc_arquivo $RUN_DIR/icv_drc_route_fix/<arquivo>.LAYOUT_ERRORS
-#   set drc_regra   M1.S.1      ;# opcional
-#   source $env(HOME)/cv32e40p-asic-flow/scripts/fc/drc_por_celula.tcl
-# Saída: na tela e em drc_por_celula_<regra>.rpt (na pasta $RPT_DIR, se existir).
-# Só lê o bloco; não muda nada.
-
 if {![info exists drc_arquivo]} { error "defina drc_arquivo antes do source" }
 if {![info exists drc_regra]}   { set drc_regra M1.S.1 }
-set _folga 0.06   ;# µm a mais em volta do erro para achar pinos/vias/fios
+set _folga 0.06
 
-# --- 1. Ler as caixas da regra -------------------------------------------------
 set _fh [open $drc_arquivo r]
 set _regra_atual ""
 set _caixas {}
 while {[gets $_fh _l] >= 0} {
-    # cabeçalho de regra na parte de detalhes: começa na coluna 0, "REGRA: ..."
     if {[regexp {^(\S+): } $_l -> _r]} { set _regra_atual $_r; continue }
     if {$_regra_atual ne $drc_regra} { continue }
     if {[regexp {\(\s*([-\d.]+),\s*([-\d.]+)\)\s*\(\s*([-\d.]+),\s*([-\d.]+)\)} $_l -> x1 y1 x2 y2]} {
@@ -42,7 +15,6 @@ while {[gets $_fh _l] >= 0} {
 close $_fh
 if {[llength $_caixas] == 0} { error "nenhuma caixa da regra $drc_regra em $drc_arquivo" }
 
-# --- 2. Juntar caixas encostadas na mesma altura ------------------------------
 set _caixas [lsort -command {apply {{a b} {
     set d [expr {[lindex $a 1] - [lindex $b 1]}]
     if {abs($d) > 1e-6} { return [expr {$d < 0 ? -1 : 1}] }
@@ -62,13 +34,11 @@ foreach c $_caixas {
     lappend _locais [list $x1 $y1 $x2 $y2]
 }
 
-# --- 3. Saída ------------------------------------------------------------------
 set _dir [expr {[info exists RPT_DIR] ? $RPT_DIR : "."}]
 set _rpt "$_dir/drc_por_celula_${drc_regra}.rpt"
 set _out [open $_rpt w]
 proc _p {msg} { global _out; puts $msg; puts $_out $msg }
 proc _attr {obj nomes} {
-    # devolve o primeiro atributo que existir (os nomes variam entre versões)
     foreach n $nomes {
         if {![catch {get_attribute -quiet $obj $n} v] && $v ne ""} { return $v }
     }
@@ -97,7 +67,6 @@ foreach loc $_locais {
                   [expr {$x2 + $_folga}] [expr {$y2 + $_folga}]]
     set boxtcl [list [list [lindex $box 0] [lindex $box 1]] [list [lindex $box 2] [lindex $box 3]]]
 
-    # célula no centro do erro
     set cel ""
     catch {set cel [get_cells -quiet -at [list $cx $cy]]}
     if {[sizeof_collection $cel] == 0} {
@@ -124,7 +93,6 @@ foreach loc $_locais {
         foreach pn $pinos { incr _n_pino($tipo/$pn) }
     }
 
-    # vias e fios de M1 que encostam no erro
     set extra {}
     catch {
         foreach_in_collection v [get_vias -quiet -intersect $boxtcl] {
@@ -145,7 +113,6 @@ foreach loc $_locais {
         [format "%.3f,%.3f" $cx $cy] $tipo $ori $dxdy [join $pinos ,] [join $extra " "]]
 }
 
-# --- 4. Resumo -----------------------------------------------------------------
 _p ""
 _p "=== Erros por tipo de celula (instancias desse tipo no bloco) ==="
 foreach t [lsort [array names _n_tipo]] {
