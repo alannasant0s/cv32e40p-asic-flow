@@ -29,7 +29,7 @@ cv32e40p (Solderpad Hardware License).*
 |---|---|
 | Simulação do RTL (VCS) e lint | **simulação passou (18/11/2026)**: "Hello World" e `EXIT SUCCESS` ([registro](docs/sim-vcs.md)); **lint passou (18/11/2026)**: 0 latches, todos os avisos justificados ([registro](docs/lint.md)) |
 | Biblioteca (NDM) e corners | **feita (17/11/2026)**: NDM da HVT com 0 erros, quatro corners ([registro](docs/rodadas/pnr_hvt_20261117-170523.md)); corners pelo databook da biblioteca (estudo E01, a concluir) |
-| **Síntese lógica** (scripts `01` a `03`) e Formality | **primeira rodada executada (17/11/2026), ainda não aceita.** Setup de entradas e saídas no ss e no tt fora do critério (estudo E04); violações elétricas relatadas e explicadas, com zero exigido no placement (estudo E03). Na reunião de 23/11/2026, o professor orientou refazer os atrasos de entrada e saída do SDC de acordo com o PDK da SAED32 (estudo E04). Entrega prevista para o fim de novembro de 2026 |
+| **Síntese lógica** (scripts `01` a `03`) e Formality | **primeira rodada executada (17/11/2026), ainda não aceita.** Setup de entradas e saídas no ss e no tt fora do critério (estudo E04); violações elétricas relatadas e explicadas, com zero exigido no placement (estudo E03). Na reunião de 23/11/2026, o professor orientou refazer os atrasos de entrada e saída do SDC de acordo com o PDK da SAED32 (estudo E04); em 02/12/2026 a dupla passou esses atrasos para 20 % do período (ADR-007), ainda sem rodada nova. Entrega prevista para o fim de novembro de 2026 |
 | Floorplan, alimentação, placement, árvore de clock, roteamento, acabamento (`04` a `09`) | scripts prontos; rodam depois da síntese aceita, com os estudos E09 e E10 antes |
 
 ### Primeira rodada da síntese (17/11/2026, HVT, 8 ns)
@@ -98,8 +98,9 @@ projeto físico:
 | `tool_data/fm/fm.tcl` | equivalência RTL × netlist (Formality) |
 | `tool_data/fc/04_floorplan.tcl` a `09_finish.tcl` | floorplan, rede de alimentação, placement, árvore de clock, roteamento com DRC oficial, acabamento e GDS |
 
-Cada script é rodado **bloco a bloco** no `fc_shell`: cada bloco diz o que faz,
-por quê, o que conferir e o que mostrar.
+Cada script é rodado **bloco a bloco** no `fc_shell` (marcas `### BLOCO x.y`),
+com o que conferir em cada bloco nas linhas `# CONFERIR`. As explicações de cada
+bloco estão em [docs/passo-a-passo-sintese.md](docs/passo-a-passo-sintese.md).
 
 ## Como rodar
 
@@ -110,13 +111,18 @@ git clone --recurse-submodules https://github.com/alannasant0s/cv32e40p-asic-flo
 cd cv32e40p-asic-flow
 git config core.hooksPath .githooks          # hook que barra arquivos do PDK
 source /Tools/synopsys-scripts/snps.sh       # carrega as ferramentas (ajuste ao seu servidor)
+local/setup_pdk_links.sh local/lista_pdk.txt # links da PDK em tech/, db/ e lef/ (rode antes com DRY=1)
 scripts/gen_filelist.sh --synthesis          # lista de arquivos do RTL
 lm_shell -x "set VT hvt" -file tool_data/fc/create_ndm.tcl -batch
 fc_shell                                      # e então os blocos do 01 ao 03
 ```
 
 O plano está em [docs/plano-de-trabalho.md](docs/plano-de-trabalho.md) e o passo a passo da síntese, comando por comando, em [docs/passo-a-passo-sintese.md](docs/passo-a-passo-sintese.md).
-Os caminhos do PDK ficam em `tool_data/fc/00_tech_setup.tcl`.
+Os scripts leem a PDK por **links simbólicos** em `tech/`, `db/` e `lef/`, na
+raiz do clone (ADR-016 em [docs/decisions.md](docs/decisions.md)). O script que
+cria os links (`local/setup_pdk_links.sh`) e a lista dos arquivos
+(`local/lista_pdk.txt`) ficam fora do Git e são passados entre a dupla por fora.
+Sem os links, os scripts param com "arquivo não encontrado".
 
 ## Organização
 
@@ -126,6 +132,8 @@ rtl/           wrapper de clock gating para a SAED32
 tool_data/     scripts por ferramenta (vcs, lint, fc, fm)
 scripts/       ajudantes (filelist, coleta de métricas, PDF)
 docs/          requisitos, plano, método, critérios, decisões, estudos, guias
+tech/ db/ lef/ links simbólicos para os arquivos da PDK (fora do Git)
+local/         script e lista dos links (fora do Git)
 third_party/   RTL do CV32E40P (OpenHW, submódulo)
 ```
 
