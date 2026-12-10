@@ -64,12 +64,24 @@ nem incerteza. O ponto de partida do CTS é, então, o padrão da ferramenta
 
 | Rodada | Quem rodou | Skew global / local | Latência | Transição máx. no clock | Buffers | Observação |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| `pnr_hvt_20261210-130417` (sem restrições) | Alanna | global ss 0.19 / tt 0.08 / ff 0.07 ns; local não reportado no resumo | máx. ss 0.50 / tt 0.28 / ff 0.15 ns | 0 violações no clock | 53 repetidores, 4 níveis, 260.24 µm² | setup e hold passam nos três corners (07.1); 10516.92 µm de fio de clock |
 
 ## Conclusão
 
-(preencher)
+(Rascunho, rodada de 10/12.) Sem nenhuma restrição, o `clock_opt` montou
+uma árvore de 4 níveis e 53 repetidores para os 2129 flip-flops, sem
+violação de transição ou capacitância no clock. O pior skew global é
+0.19 ns no ss (2,4 % do período de 8 ns) e a maior latência 0.50 ns. Com a
+árvore real, setup e hold passam nos três corners, e o hold do ff, que era
+−0.0036 antes do CTS, ficou em +0.016. Não há sinal de que uma restrição
+de skew ou de transição seja necessária. O que continua sem tratamento é a
+regra de roteamento do clock (avisos CTS-038 e OPT-902): só o roteamento
+(08) mostra se o clock sem regra própria causa problema.
+
+Falta: o skew local (`report_clock_qor` com outro `-type`;
+`TODO(verify)` no `man report_clock_qor`).
 
 ## Decisão
 
-(pendente; registrar em `docs/decisions.md`)
+Proposta ADR-019 (`docs/decisions.md`): manter o CTS sem restrições extras
+e reavaliar depois do 08.

@@ -146,6 +146,19 @@ Antes desta etapa: estudo E09 (restrições da árvore) concluído.
 | 07.3 | Violações elétricas zero | `rpt/07_violacoes_eletricas.rpt` |
 | 07.4 | Custo do hold registrado | número e área das células de atraso inseridas |
 
+### Resultado da etapa 07 na rodada `pnr_hvt_20261210-130417` (10/12/2026)
+
+Rodada pela Alanna (SSH), bloco a bloco, com o `07_cts.tcl` como está
+(`clock_opt` sem restrições de árvore; linha de base do E09). Bloco
+`cv32e40p_top_cts`.
+
+| Critério | Situação |
+|---|---|
+| 07.1 | **cumprido:** setup ss +0.493433 / tt +2.487467 / ff +3.975703; hold ff +0.016427 / ss +0.192962 / tt +0.093973 (NVE 0 em todos) |
+| 07.2 | linha de base, sem limite definido (E09): 2129 sinks, 4 níveis, 53 repetidores (260.24 µm²); latência máxima ss 0.50 / tt 0.28 / ff 0.15 ns; skew global ss 0.19 / tt 0.08 / ff 0.07 ns; 0 violações de transição e de capacitância no clock; 10516.92 µm de fio |
+| 07.3 | resíduo (R19): 1 rede no ss, `copt_gre_net_28873`, 16.10 / 16 fF; transição 0. Era 7 no 06; tem que zerar no 08 |
+| 07.4 | 13611 células (+131 em relação ao 06): buffers 1118 → 1252 (+134, dos quais 53 são da árvore), inversores 885 → 878; área 50688.51 → 50616.08 (a otimização do `clock_opt` também recuperou área). A conta separa a árvore (53) do resto (+81 buffers de hold e de otimização), sem distinguir os dois |
+
 ## Etapa 08 — roteamento
 
 Antes desta etapa: estudo E10 (antena e demais verificações) concluído.

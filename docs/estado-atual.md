@@ -92,9 +92,14 @@ dessas premissas ainda falta e o professor pode perguntar por ela.
    de 1351 para 7 violações de capacitância (até 0.36 fF), a conferir que
    zeram no 07/08. Congestionamento 1.19 % de GRCs com overflow, hot spot 0
    (06.5 cumprido pelo critério da dupla).
-6. **Antes do 07 (CTS):** estudo **E09** (obrigatório). Estudar E10 antes
-   do 08. Em paralelo, o **E04** (atrasos de E/S pelo PDK, R17): é a
-   premissa mais fraca do SDC.
+6. **CTS (`07`) (10/12):** sem restrições de árvore (o projeto base não
+   tem; linha de base do E09). **Setup e hold passam nos três corners**
+   (ss +0.493433 / hold ff +0.016427); skew global máx. 0.19 ns (ss); 1
+   violação de capacitância residual (0.10 fF). ADR-019 proposta: manter o
+   CTS assim.
+7. **Antes do 08 (roteamento):** estudo **E10** (antena, densidade, LVS,
+   pinos de alimentação, DRC oficial). Em paralelo, o **E04** (atrasos de
+   E/S pelo PDK, R17): é a premissa mais fraca do SDC.
 
 Para rodar a síntese linha por linha: `docs/passo-a-passo-sintese.md`. Para
 rodar de uma vez: `fc_shell -file tool_data/fc/run_01_a_03.tcl > fc_hvt.log 2>&1`

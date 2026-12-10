@@ -417,3 +417,27 @@ da ferramenta) esperava a resposta do professor. Agora:
 "Ir rodando até dar certo" vale com essas três condições: uma variável por
 vez, número de uma rodada, e os dois sabendo explicar. Mudança que só faz o
 número passar, sem explicação, não entra.
+
+---
+
+## ADR-019: CTS com o padrão da ferramenta
+
+- **Status:** proposta (2026-12-10), aguardando os dois autores
+- **Fonte primária:** rodada `pnr_hvt_20261210-130417`, `rpt/07_clock_qor.rpt`
+  e `report_qor -summary` depois do 07; o projeto base não tem restrições de
+  CTS (E09)
+- **Estudo:** `docs/estudos/E09-cts.md`
+- **Nível:** avançada (ADR-018)
+- **Decidido por:** `TODO(verify)`: Alanna Santos e Apolonio Neto
+- **Rascunhado com:** Claude Code
+
+O `07_cts.tcl` continua sem alvo de skew, sem transição máxima no clock e sem
+regra de roteamento própria para o clock. Motivo: sem restrições, a árvore
+saiu com skew global de 0.19 ns no ss, nenhuma violação no clock, e setup e
+hold passando nos três corners. Restringir sem um problema medido seria
+mudar por mudar.
+
+Reavaliar se, no 08, aparecer violação de timing ligada ao clock ou DRC nos
+fios do clock (candidato: regra de roteamento do clock, avisos CTS-038 e
+OPT-902).
+
