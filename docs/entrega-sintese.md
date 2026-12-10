@@ -28,7 +28,7 @@ hierarquia do `elaborate`.
 |---|---|---|
 | Clock | 8 ns em `clk_i` | R6 |
 | Atrasos de E/S | 20 % do período (OBI, IRQ de entrada, demais saídas); 10 % nas entradas quase estáticas; 25 % em IRQ de saída e `core_sleep_o` | escolha da dupla (ADR-007), **sem fonte**; proposta com o PDK em estudo (E04, R17) |
-| Carga nas saídas | 1 fF | sugestão do professor em 04/12 (R18), a confirmar |
+| Carga nas saídas | 1 fF | sugestão do professor em 04/12 (R18) |
 | Transição de entrada / do clock | 0,10 / 0,10 ns | sem fonte (E08) |
 | Incerteza antes do CTS | setup 0,30 / hold 0,10 ns | sem fonte (E08) |
 | Derate | +5 % tarde / −5 % cedo | sem fonte (E08) |
@@ -125,7 +125,7 @@ do clock gate), 0 falhas. Resultado válido nas premissas do
 ## 5. Pendências e perguntas
 
 1. Atrasos de E/S: proposta com fonte no PDK (E04, R17).
-2. Carga de saída de 1 fF e capacitância máxima (R18).
+2. Carga de saída de 1 fF (R18).
 3. Violações elétricas: confirmar o zero a partir do placement (E03).
 4. Margens: incerteza, derate e transições (E08).
 5. TIEH/TIEL liberadas na síntese (ADR-010).

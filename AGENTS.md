@@ -26,7 +26,7 @@ Leia nesta ordem:
 3. **Nenhum comando, opção, nome de célula, camada ou corner inventado.** Sem fonte, escreva `TODO(verify): <o quê e onde checar>`.
 4. **"Confirmado" exige fonte primária**: o documento que define o valor (databook com página e tabela, `man` da ferramenta, requisito do projeto). Saber que um arquivo existe não confirma nada.
 5. **Nenhum número inventado.** Todo número em documento vem de um relatório de uma rodada identificada.
-6. **Decisão avançada só com estudo e resposta do professor**: `set_dont_use`/`set_dont_touch` em célula de biblioteca, orçamento de E/S do SDC, derate, regras de roteamento não padrão, mudança de estratégia da ferramenta, multi-Vt. O agente avisa que é avançada e propõe um estudo em `docs/estudos/`.
+6. **Decisão avançada só com estudo e decisão registrada da dupla** (ADR-018; o professor não define os detalhes técnicos, R20): `set_dont_use`/`set_dont_touch` em célula de biblioteca, orçamento de E/S do SDC, derate, `set_max_capacitance`, regras de roteamento não padrão, mudança de estratégia da ferramenta, multi-Vt. O agente avisa que é avançada, propõe um estudo em `docs/estudos/` com uma mudança por vez medida numa rodada, e a dupla decide num ADR. O professor é consultado sobre requisitos, não sobre cada valor.
 7. **Critérios de aceite antes de avançar** (`docs/criterios-aceite.md`; timing: WNS > −0,01 ns em setup e hold nos três corners, lido com 3 casas decimais). Etapa que não passa não avança; o agente reporta.
 8. **Experimento da IA não é resultado.** O número vale quando a dupla roda bloco a bloco e entende.
 9. **Material de terceiros:** não copie scripts de exemplo do curso nem conteúdo de arquivos do PDK (`.lib`, `.lef`, `.tf`, runsets) para documentos ou conversas com IA.

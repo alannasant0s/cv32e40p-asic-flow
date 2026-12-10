@@ -115,8 +115,9 @@ Rodada `pnr_hvt_20261210-130417` (10/12, Alanna; carga de saída 1 fF),
   `HFSNET`). A hipótese se confirma quase inteira: o 06 corrige sozinho.
   Repetir o `final_opto` numa cópia deixou 3 (até 0.11 fF), duas novas: a
   ferramenta otimiza até o limite da biblioteca, sem margem, e no ss (Cmax)
-  sobra resíduo. Hipótese a levar ao professor (R18): um
-  `set_max_capacitance` um pouco abaixo do limite daria a margem.
+  sobra resíduo. Hipótese (sugestão de uma colega de outra dupla, não do
+  professor): um `set_max_capacitance` um pouco abaixo do limite daria a
+  margem. Só testar se o resíduo não zerar no 07/08 (ADR-018).
 - Leitura: as piores são sinais de controle (por exemplo `pc_set`,
   `useincr_addr_ex`) que vão para dezenas de entradas a partir de uma
   célula só. Isso confirma a causa "falta árvore de buffers", que é o que o

@@ -78,11 +78,9 @@ dessas premissas ainda falta e o professor pode perguntar por ela.
    concordarem, marcar a síntese como aceita.
    Relatório de entrega em rascunho: `docs/entrega-sintese.md` (completar os
    prints e a lista final).
-2. **Levar ao professor** (com os números desta rodada):
-   - confirmar o `set_load` de 1 fF e o que ele quis dizer sobre a
-     capacitância máxima (R18);
-   - o limite de congestionamento do placement (06.5);
-   - os atrasos de E/S a 20 %: mostrar a proposta do E04 com fonte.
+2. **Professor:** ele não define os detalhes técnicos (R20, ADR-018); a
+   dupla decide com estudo e rodada. Mostrar a ele os resultados (síntese e
+   placement) e consultar sobre requisitos.
 3. **Estudo E08 (incerteza):** a orientação de 10/12 é usar uma incerteza
    folgada. Medir sem mudar o SDC (experimento no E08) antes de decidir.
 4. **Floorplan (`04`) e alimentação (`05`): feitos (10/12)** pela Alanna, a
@@ -92,11 +90,11 @@ dessas premissas ainda falta e o professor pode perguntar por ela.
 5. **Placement (`06`) (10/12):** setup ss +0.369653 (melhor que na
    síntese); 06.1, 06.2 e 06.3 cumpridos; 06.4 cumprido com resíduo (R19):
    de 1351 para 7 violações de capacitância (até 0.36 fF), a conferir que
-   zeram no 07/08. Congestionamento 1.19 % de GRCs com overflow (06.5:
-   limite ainda a definir com o professor).
-6. **Antes do 07 (CTS):** estudo **E09** (obrigatório) e o limite de
-   congestionamento com o professor. Estudar E10 antes do 08. Em paralelo,
-   o **E04** (atrasos de E/S pelo PDK, R17): é a premissa mais fraca do SDC.
+   zeram no 07/08. Congestionamento 1.19 % de GRCs com overflow, hot spot 0
+   (06.5 cumprido pelo critério da dupla).
+6. **Antes do 07 (CTS):** estudo **E09** (obrigatório). Estudar E10 antes
+   do 08. Em paralelo, o **E04** (atrasos de E/S pelo PDK, R17): é a
+   premissa mais fraca do SDC.
 
 Para rodar a síntese linha por linha: `docs/passo-a-passo-sintese.md`. Para
 rodar de uma vez: `fc_shell -file tool_data/fc/run_01_a_03.tcl > fc_hvt.log 2>&1`
@@ -135,7 +133,7 @@ rodar de uma vez: `fc_shell -file tool_data/fc/run_01_a_03.tcl > fc_hvt.log 2>&1
 | Assunto | Situação | Onde |
 |---|---|---|
 | Atrasos de E/S do SDC | 20 % desde 02/12, sem fonte; o professor pediu valores pelo PDK da SAED32 (R17) | ADR-007, E04 |
-| Carga de saída e capacitância máxima | `set_load` 1 fF desde 10/12 (R18); confirmar com o professor; `set_max_capacitance` não usado | ADR-007, R18 |
+| Carga de saída e capacitância máxima | `set_load` 1 fF desde 10/12 (R18); `set_max_capacitance` não usado (ideia de uma colega; testar só se o resíduo do 06 não zerar no 07/08) | ADR-007, E03 |
 | Margens (derate, incerteza) | orientação de 10/12: incerteza folgada; medir no E08 e decidir com o professor | ADR-008, E08 |
 | Violações elétricas | respondido (R19): poucas violações aceitas, a ferramenta ajusta; resíduo do 06 (7 redes) a zerar no 07/08 | E03 |
 | Corners (ss 0,95 V) | aplicado; a dupla prova no estudo E01 | ADR-006, E01 |
@@ -146,13 +144,10 @@ rodar de uma vez: `fc_shell -file tool_data/fc/run_01_a_03.tcl > fc_hvt.log 2>&1
 | Restrições da árvore de clock | estudar antes do `07` | E09 |
 | Antena, densidade, LVS, pinos de alimentação | estudar antes do `08` | E10 |
 
-## Perguntas ao professor (com dados e alternativas)
+## Perguntas ao professor
 
-1. Atrasos de E/S: que ambiente supor (E04, R17). Levar a proposta com fonte.
-2. O `set_load` de 1 fF e a capacitância máxima (R18).
-3. Limite de congestionamento no placement (06.5): hoje 1.19 % de GRCs com overflow.
-4. Margens adequadas para síntese e sign-off (E08).
-5. Liberar TIEH/TIEL na síntese (ADR-010).
+O professor não define os detalhes técnicos (R20); a dupla decide com estudo
+e rodada (ADR-018). Levar a ele os resultados e as dúvidas de requisito.
 
 ## Etapa 0, para quem ainda não fez
 

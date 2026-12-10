@@ -178,7 +178,7 @@ Decisão nossa (Alanna Santos e Apolonio Neto), em resposta ao R17.
 ### Mudança de 2026-12-10: carga de saída
 
 Decisão nossa (Alanna Santos e Apolonio Neto), seguindo a sugestão do
-professor (R18).
+professor sobre a carga de saída (R18).
 
 | Arquivo | Parâmetro | Antes (Git) | Agora | Impacto esperado |
 |---|---|---|---|---|
@@ -188,7 +188,10 @@ professor (R18).
   achou alto demais (R18)
 - **Mantido:** nenhum `set_max_capacitance`; continuam os limites da
   biblioteca. Um limite mais apertado aumentaria as violações elétricas
-  enquanto a síntese parar no `logic_opto` (E03)
+  enquanto a síntese parar no `logic_opto` (E03). A ideia de usá-lo veio de
+  uma colega de outra dupla (outro clock e outras constraints), não do
+  professor: candidato a experimento no E03 se o resíduo do 06 não zerar no
+  07/08
 - **Unidade:** fF. `report_units` na rodada `pnr_hvt_20261209-110607`
   (2026-12-10): "capacitance : 1.00fF", definida pela biblioteca
 - **Antes:** no pior caminho de setup ss dessa rodada, a última célula antes
@@ -387,3 +390,30 @@ Proteção:
   de proteção da `main` no GitHub (exigir PR com aprovação), configurada pela
   dona do repositório (`TODO(verify)`: ativada ou não).
 - Agentes de IA seguem a regra 11 do `AGENTS.md`.
+
+---
+
+## ADR-018: Decisões técnicas avançadas são da dupla
+
+- **Status:** vigente (2026-12-10)
+- **Fonte primária:** orientação do professor (R20): ele não define os
+  detalhes técnicos; a dupla adapta a partir do projeto base
+- **Nível:** organização do projeto (muda a regra 6 do `AGENTS.md`)
+- **Decidido por:** Alanna Santos. Apolonio Neto: `TODO(verify)`: confirmar
+- **Rascunhado com:** Claude Code
+
+Antes, decisão avançada (atrasos de E/S, margens, regras de clock, estratégia
+da ferramenta) esperava a resposta do professor. Agora:
+
+1. O ponto de partida é o projeto base (SDC e exemplos do upstream
+   `third_party/cv32e40p`, scripts atuais) e a documentação da ferramenta e
+   da biblioteca.
+2. Cada mudança é **uma por vez**, medida numa rodada identificada, com o
+   antes e o depois anotados no estudo correspondente.
+3. A dupla decide num ADR (status, motivo, rodada que mostra o efeito).
+4. O professor é consultado sobre requisitos e quando a dupla não souber
+   explicar um resultado.
+
+"Ir rodando até dar certo" vale com essas três condições: uma variável por
+vez, número de uma rodada, e os dois sabendo explicar. Mudança que só faz o
+número passar, sem explicação, não entra.
