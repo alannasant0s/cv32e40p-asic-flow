@@ -97,9 +97,20 @@ dessas premissas ainda falta e o professor pode perguntar por ela.
    (ss +0.493433 / hold ff +0.016427); skew global máx. 0.19 ns (ss); 1
    violação de capacitância residual (0.10 fF). ADR-019 proposta: manter o
    CTS assim.
-7. **Antes do 08 (roteamento):** estudo **E10** (antena, densidade, LVS,
-   pinos de alimentação, DRC oficial). Em paralelo, o **E04** (atrasos de
-   E/S pelo PDK, R17): é a premissa mais fraca do SDC.
+7. **Próximo: roteamento (`08`) como linha de base do E10**, igual ao CTS
+   (ADR-018): no terminal SSH, `source scripts/fc/bloco.tcl`,
+   `abrir pnr_hvt_20261210-130417 cv32e40p_top_cts` e
+   `redirect -tee $RPT_DIR/08_1.log {bloco 8.1}` (depois 8.2 e 8.3 do mesmo
+   jeito). Parar antes do 8.4 (DRC oficial do ICV), trazer a pasta `rpt/`
+   com `scp` e analisar. O E10 (antena, densidade, LVS, pinos de
+   alimentação) estuda o que o DRC acusar. Em paralelo, o **E04** (atrasos
+   de E/S pelo PDK, R17): é a premissa mais fraca do SDC.
+8. **Confirmar as ADRs propostas:** ADR-018 (Apolonio) e ADR-019 (os dois).
+
+Como trabalhar no servidor (10/12): `fc_shell` no terminal SSH do VS Code,
+dentro do `tmux`; X2Go só para a GUI, com a outra sessão fechada e
+"Discard All" ao sair. Relatórios para o Windows com `scp` (ver
+`docs/erros-conhecidos.md`).
 
 Para rodar a síntese linha por linha: `docs/passo-a-passo-sintese.md`. Para
 rodar de uma vez: `fc_shell -file tool_data/fc/run_01_a_03.tcl > fc_hvt.log 2>&1`
