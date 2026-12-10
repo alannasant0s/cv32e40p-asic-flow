@@ -80,6 +80,20 @@ SDC com atrasos de E/S a 20 % (ADR-007, 02/12) e carga de saída de 1 fF
 | 03.8 | registrado: área 47741.458688, 12626 células (10496 combinacionais, 2130 sequenciais); potência tt (estimativa, sem atividade real) 5.11e+10 pW = 51,1 mW: interna 3.86e+08, chaveamento 5.03e+10, vazamento 4.32e+08 pW (unidade pelo `report_units`) |
 | 03.9 | cumprido: 1 `CGLPPRX2_HVT` na netlist, o do RTL |
 
+### Resultado das etapas 04 e 05 na rodada `pnr_hvt_20261210-130417` (10/12/2026)
+
+Rodadas pela Alanna, bloco a bloco (o Apolonio confere depois). Bloco
+`cv32e40p_top_fp`.
+
+| Critério | Situação |
+|---|---|
+| 04.1 | cumprido: `Initializing floorplan completed.`, sem `Error` |
+| 04.2 | cumprido: utilização 70.09 %, core 68112.625 µm², 156 rows de 1.67 µm (site `unit`, 0.15 µm) |
+| 04.3 | cumprido: `Number of block ports: 379`, `Number of pins created: 379` |
+| 05.1 | cumprido: VDD e VSS com 0 fios e 0 vias soltos. As 12626 células aparecem como "floating" porque ainda não têm posição: conferido no 06.2 |
+| 05.2 | cumprido: `check_pg_drc`: No errors found (inclui as 9345 vias criadas com `-drc no_check`) |
+| 05.3 | pendente do E10: `Number of VDD Terminals: 0` (bloco sem pinos de alimentação) |
+
 ## Etapa 04 — floorplan
 
 | # | Critério | Como conferir |

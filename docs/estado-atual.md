@@ -85,10 +85,14 @@ dessas premissas ainda falta e o professor pode perguntar por ela.
    - os atrasos de E/S a 20 %: mostrar a proposta do E04 com fonte.
 3. **Estudo E08 (incerteza):** a orientação de 10/12 é usar uma incerteza
    folgada. Medir sem mudar o SDC (experimento no E08) antes de decidir.
-4. **Floorplan (`04`) e alimentação (`05`):** em andamento (10/12). A Alanna
-   roda, a pedido do Apolonio (em aula), sobre a rodada
-   `pnr_hvt_20261210-130417`; ele confere depois. Estudar E09 e E10 antes
-   do 07 e do 08.
+4. **Floorplan (`04`) e alimentação (`05`): feitos (10/12)** pela Alanna, a
+   pedido do Apolonio, sobre a rodada `pnr_hvt_20261210-130417`; critérios
+   04.1 a 04.3, 05.1 e 05.2 cumpridos (05.3 depende do E10). Ele confere
+   depois.
+5. **Placement (`06`) como experimento (10/12):** rodado antes de o
+   professor definir o limite de congestionamento (06.5 pendente), para
+   medir o teste decisivo do E03 (violações elétricas a zero, 06.4) e o
+   setup com fios reais (06.3). Estudar E09 e E10 antes do 07 e do 08.
 
 Para rodar a síntese linha por linha: `docs/passo-a-passo-sintese.md`. Para
 rodar de uma vez: `fc_shell -file tool_data/fc/run_01_a_03.tcl > fc_hvt.log 2>&1`
@@ -98,7 +102,8 @@ rodar de uma vez: `fc_shell -file tool_data/fc/run_01_a_03.tcl > fc_hvt.log 2>&1
 
 - **2026-12-10:** carga de saída 5 → 1 fF (`49b8947`); rodada
   `pnr_hvt_20261210-130417` passa no 03.1. Regra de branches e PR
-  (ADR-017).
+  (ADR-017). Floorplan e rede de alimentação na mesma rodada: 04 e 05
+  cumpridos (core 68112.6 µm², 156 rows, 379 pinos; PG sem soltos e sem DRC).
 - **2026-12-09:** rodada `pnr_hvt_20261209-110607` (Alanna, SDC com E/S a
   20 % e carga de 5 fF): setup ss −0.021745 ns (1 caminho, até
   `instr_addr_o[4]`), hold ff −0.003303 ns, 1438 redes com violação
