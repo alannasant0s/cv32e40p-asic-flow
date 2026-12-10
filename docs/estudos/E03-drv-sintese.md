@@ -2,7 +2,7 @@
 
 **Pergunta:** por que a síntese pode terminar com violações de transição e capacitância, e em que etapa elas devem ser corrigidas?
 **Nível:** avançada. Onde termina a "síntese lógica" no nosso fluxo é uma pergunta ao professor, levando este estudo.
-**Situação:** evidência da síntese anotada (rodada de 10/12); falta medir o 06 (passo 5) e a resposta do professor
+**Situação:** respondido. Professor (R19): a síntese pode terminar com poucas violações, a ferramenta ajusta depois. Medido: 1351 na síntese → 7 no placement (até 0.36 fF). Falta conferir que o resíduo zera no 07/08
 
 ## Por que este estudo existe
 

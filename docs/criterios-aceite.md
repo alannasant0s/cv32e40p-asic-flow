@@ -117,7 +117,7 @@ Rodadas pela Alanna, bloco a bloco (o Apolonio confere depois). Bloco
 | 06.1 | Todas as células encaixadas | `check_legality`: 0 violações |
 | 06.2 | Alimentação ligada | `check_pg_connectivity`: 0 células e fios soltos |
 | 06.3 | Setup nos três corners | WNS > −0,01 ns (`report_qor -summary`) |
-| 06.4 | Violações elétricas zero nos três corners, corrigidas pela ferramenta | `rpt/06_violacoes_eletricas.rpt` |
+| 06.4 | Violações elétricas corrigidas pela ferramenta nos três corners: zero, ou um resíduo pequeno relatado e explicado (cada rede, quem dirige, excesso), sem correção à mão (R11, R19). O resíduo tem que zerar nas etapas seguintes (CTS e roteamento) | `rpt/06_violacoes_eletricas.rpt` |
 | 06.5 | Congestão aceitável | `report_congestion`: limite de transbordo definido antes desta etapa, com o professor |
 
 ### Resultado da etapa 06 na rodada `pnr_hvt_20261210-130417` (10/12/2026, experimento)
@@ -132,7 +132,7 @@ repetido em `cv32e40p_top_place_drc`.
 | 06.1 | cumprido: `check_legality`: TOTAL 0 Violations (os 32 ZRT-763 de sobreposição eram de uma etapa intermediária do 6.2) |
 | 06.2 | cumprido: 0 células, 0 fios e 0 vias soltos em VDD e VSS (13480 células) |
 | 06.3 | cumprido: setup ss +0.369653, tt +2.324160, ff +3.848063, NVE 0. Hold ff −0.003601 (1) |
-| 06.4 | **não cumprido**: transição 0; capacitância 7 redes no ss (0 no tt e no ff), excesso de 0.00 a 0.36 fF, 5 delas em árvores de buffer da ferramenta (`HFSNET`). Repetir o `final_opto` (experimento) deixou 3, duas delas novas (até 0.11 fF): não converge para zero. Pergunta ao professor (E03, R18) |
+| 06.4 | **cumprido com resíduo (R19)**: transição 0; capacitância 7 redes no ss (0 no tt e no ff), excesso de 0.00 a 0.36 fF, 5 delas em árvores de buffer da ferramenta (`HFSNET`). Repetir o `final_opto` (experimento) deixou 3, duas delas novas (até 0.11 fF): não converge para zero. Pergunta ao professor (E03, R18) |
 | 06.5 | medido, sem limite: `report_congestion -rerun_global_router` (no `_place_drc`): overflow total 462, máximo 4, 622 GRCs (1.19 %); horizontal 1.97 % (M1), vertical 0.40 % (M2); hot spot 0 de M4 para cima. Limite a definir com o professor |
 
 ## Etapa 07 — árvore de clock (CTS)

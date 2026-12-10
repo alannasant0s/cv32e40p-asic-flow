@@ -35,6 +35,7 @@ dúvida).
 | R16 | No GitHub só vão scripts, relatórios e logs; nunca arquivos do PDK | 2026-10-27 | mensagem | `AGENTS.md`; `.gitignore` |
 | R17 | Os atrasos de entrada e saída do SDC (80 % e 60 %, do exemplo do OpenHW) têm que ser refeitos e adequados ao PDK da SAED32 | 2026-11-23 | reunião | estudo E04; ADR-007 |
 | R18 | A carga de saída do SDC (`set_load 5`) é alta demais; sugestão de baixar para 1. Também comentou a importância da capacitância máxima. Relato de memória da Alanna: confirmar com o professor o valor (a unidade da biblioteca é fF) e o que ele quis dizer sobre a capacitância máxima | 2026-12-04 | conversa com a Alanna | ADR-007 (mudança de 2026-12-10) |
+| R19 | A síntese pode terminar com poucas violações elétricas: a ferramenta ajusta depois, nas etapas físicas | antes de 2026-12-10 (data a confirmar) | relato da Alanna | E03; critérios 03.3 e 06.4 |
 
 Sobre o R16: relatórios e logs das rodadas podem ser versionados, desde que
 não carreguem conteúdo do PDK (bibliotecas, arquivos de tecnologia, runsets,
