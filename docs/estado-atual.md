@@ -93,7 +93,7 @@ dessas premissas ainda falta e o professor pode perguntar por ela.
    que na síntese), 06.2 e 06.3 cumpridos; **06.4 não cumprido**: de 1351
    para 7 violações de capacitância (até 0.36 fF), e repetir o `final_opto`
    deixa 3 (2 novas). Congestionamento 1.19 % de GRCs com overflow (06.5,
-   sem limite). Falta ler a legalidade (06.1). **Não avançar ao 07** (regra
+   sem limite). Legalidade 0 violações (06.1 cumprido). **Não avançar ao 07** (regra
    7): perguntar ao professor sobre as 7 redes e o `set_max_capacitance`
    (R18) e o limite de congestionamento; fazer o **E09** (obrigatório antes
    do 07) enquanto isso. Estudar E10 antes do 08.

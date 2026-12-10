@@ -129,7 +129,7 @@ repetido em `cv32e40p_top_place_drc`.
 
 | Critério | Situação |
 |---|---|
-| 06.1 | `TODO(verify)`: ler `rpt/06_legality.rpt` (32 avisos ZRT-763 de sobreposição durante o 6.2) |
+| 06.1 | cumprido: `check_legality`: TOTAL 0 Violations (os 32 ZRT-763 de sobreposição eram de uma etapa intermediária do 6.2) |
 | 06.2 | cumprido: 0 células, 0 fios e 0 vias soltos em VDD e VSS (13480 células) |
 | 06.3 | cumprido: setup ss +0.369653, tt +2.324160, ff +3.848063, NVE 0. Hold ff −0.003601 (1) |
 | 06.4 | **não cumprido**: transição 0; capacitância 7 redes no ss (0 no tt e no ff), excesso de 0.00 a 0.36 fF, 5 delas em árvores de buffer da ferramenta (`HFSNET`). Repetir o `final_opto` (experimento) deixou 3, duas delas novas (até 0.11 fF): não converge para zero. Pergunta ao professor (E03, R18) |
