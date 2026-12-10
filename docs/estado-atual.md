@@ -89,10 +89,14 @@ dessas premissas ainda falta e o professor pode perguntar por ela.
    pedido do Apolonio, sobre a rodada `pnr_hvt_20261210-130417`; critérios
    04.1 a 04.3, 05.1 e 05.2 cumpridos (05.3 depende do E10). Ele confere
    depois.
-5. **Placement (`06`) como experimento (10/12):** rodado antes de o
-   professor definir o limite de congestionamento (06.5 pendente), para
-   medir o teste decisivo do E03 (violações elétricas a zero, 06.4) e o
-   setup com fios reais (06.3). Estudar E09 e E10 antes do 07 e do 08.
+5. **Placement (`06`), experimento (10/12):** setup ss +0.369653 (melhor
+   que na síntese), 06.2 e 06.3 cumpridos; **06.4 não cumprido**: de 1351
+   para 7 violações de capacitância (até 0.36 fF), e repetir o `final_opto`
+   deixa 3 (2 novas). Congestionamento 1.19 % de GRCs com overflow (06.5,
+   sem limite). Falta ler a legalidade (06.1). **Não avançar ao 07** (regra
+   7): perguntar ao professor sobre as 7 redes e o `set_max_capacitance`
+   (R18) e o limite de congestionamento; fazer o **E09** (obrigatório antes
+   do 07) enquanto isso. Estudar E10 antes do 08.
 
 Para rodar a síntese linha por linha: `docs/passo-a-passo-sintese.md`. Para
 rodar de uma vez: `fc_shell -file tool_data/fc/run_01_a_03.tcl > fc_hvt.log 2>&1`

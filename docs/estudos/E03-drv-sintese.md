@@ -110,6 +110,13 @@ Rodada `pnr_hvt_20261210-130417` (10/12, Alanna; carga de saída 1 fF),
 - Exemplos do fim da lista: `mult_operand_a_ex[11]` e
   `register_file_i/mem[9][12]`, fanout 3, excesso de centésimos de fF
   (flip-flop X1 com a estimativa de fio).
+- **Placement (06), 10/12:** de 1351 para **7** redes (só no ss, excesso
+  máximo 0.36 fF, 5 delas em árvores de buffer criadas pela ferramenta,
+  `HFSNET`). A hipótese se confirma quase inteira: o 06 corrige sozinho.
+  Repetir o `final_opto` numa cópia deixou 3 (até 0.11 fF), duas novas: a
+  ferramenta otimiza até o limite da biblioteca, sem margem, e no ss (Cmax)
+  sobra resíduo. Hipótese a levar ao professor (R18): um
+  `set_max_capacitance` um pouco abaixo do limite daria a margem.
 - Leitura: as piores são sinais de controle (por exemplo `pc_set`,
   `useincr_addr_ex`) que vão para dezenas de entradas a partir de uma
   célula só. Isso confirma a causa "falta árvore de buffers", que é o que o
@@ -121,7 +128,7 @@ Rodada `pnr_hvt_20261210-130417` (10/12, Alanna; carga de saída 1 fF),
 |---|---|---|---|---|---|
 | 3.1 (initial_map) | | | | | |
 | 3.2 (logic_opto), `pnr_hvt_20261210-130417` | Alanna | 528 / 371 / 46 | 1351 / 1302 / 1222 | 1351 | 651 redes acima de 10 fF de excesso; piores com fanout 33 a 74 |
-| 06 | | | | | |
+| 06 (`pnr_hvt_20261210-130417`) | Alanna | 0 / 0 / 0 | 7 / 0 / 0 | 7 | excesso de 0.00 a 0.36 fF, 5 em `HFSNET`; com `final_opto` repetido: 3 (2 novas), até 0.11 fF |
 
 ## Conclusão
 
