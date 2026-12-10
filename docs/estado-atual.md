@@ -23,6 +23,36 @@ cada sessão, no mesmo commit das mudanças.
   célula antes de `instr_addr_o[4]` é uma `OA22X1_HVT` (0,44 ns), que
   dirige a carga de saída. O efeito real sai da rodada nova.
 
+### Rodada `pnr_hvt_20261210-130417` (Alanna, hash `49b8947`)
+
+Rodada 01→03 com `OUT_LOAD 1`, em segundo plano (`run_01_a_03.tcl`): 0
+linhas `Error` no log.
+
+| Item | 09/12 (5 fF) | 10/12 (1 fF) |
+|---|---|---|
+| Setup ss / tt / ff | −0.021745 (1) / +1.901988 / +3.804988 | **+0.148772 (0)** / +2.008837 / +3.804118 |
+| Hold ff / ss / tt | −0.003303 (1) / +0.227829 / +0.096673 | −0.002545 (1) / +0.231371 / +0.098625 |
+| Nets with DRC Violations | 1438 | 1351 |
+| Cell Area | 47453.767680 | 47741.458688 |
+
+- **03.1 cumprido:** WNS de setup > −0,010 ns nos três corners
+  (`report_qor -summary -significant_digits 6`).
+- Pior caminho de setup ss: `alu_operand_b_ex_o_reg[4]` → `instr_addr_o[25]`,
+  folga +0.15 ns (registrador → saída, decisão de desvio → endereço da
+  instrução). O `instr_addr_o[4]` passou de −0.02 para +0.20 ns; a
+  `OA22X1_HVT` que dirige essa saída foi de 0.44 para 0.31 ns.
+- Folga registrador → registrador mais justa vista no ss: +0.18 ns
+  (até `if_stage_i/aligner_i/pc_q_reg[30]`). Acompanhar no 06: sem fios
+  reais ainda.
+- Hold ff −0.002545 ns (NVE 1): relatar e explicar (03.2, E07).
+- **03.7 cumprido:** Formality `fm_hvt_20261210-131921`, Verification
+  SUCCEEDED, 2243 pontos, 0 falhas (`synopsys_auto_setup` habilitado).
+- 03.4, 03.5 e 03.9 cumpridos; 03.2 e 03.3 relatados; 03.8 registrado
+  (potência tt 51,1 mW). Detalhes em `docs/criterios-aceite.md`.
+- Falta para aceitar a síntese: a dupla revisar os números juntos e
+  explicar o hold do ff (E07) e as 1351 redes (E03) na entrega. Depois,
+  floorplan (`04`).
+
 ## Auditoria do repositório (2026-12-09)
 
 - O Apolonio compartilhou um print da rodada `pnr_hvt_20261202-155914`, que

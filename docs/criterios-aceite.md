@@ -63,6 +63,23 @@ sai do estudo e da resposta do professor. Não inventar um limite antes disso.
 | 03.8 | registrado: 51.644 µm², 14.759 células, potência (estimativa) ss 42,3 / tt 51,1 / ff 72,0 mW |
 | 03.9 | cumprido: 1 clock gate na netlist, o do RTL (`sleep_unit_i/core_clock_gate_i/u_icg`, `CGLPPRX2_HVT`) |
 
+### Resultado da rodada `pnr_hvt_20261210-130417` (10/12/2026, `49b8947`)
+
+SDC com atrasos de E/S a 20 % (ADR-007, 02/12) e carga de saída de 1 fF
+(ADR-007, 10/12, R18). Rodada da Alanna.
+
+| Critério | Situação |
+|---|---|
+| 03.1 | **cumprido:** setup ss +0.148772, tt +2.008837, ff +3.804118 ns, NVE 0 nos três. Pior caminho ss: `alu_operand_b_ex_o_reg[4]` → `instr_addr_o[25]` (registrador → saída), +0.15 ns. Registrador → registrador mais justo visto no ss: +0.18 ns (`pc_q_reg[30]`), acompanhar no 06 |
+| 03.2 | relatado: ff −0.002545 ns (1 caminho: `alu_div_i/Cnt_DP_reg[0]` ligado nele mesmo, o mesmo caso de 17/11), ss +0.231371, tt +0.098625. Explicar no E07 |
+| 03.3 | relatado: 1351 redes no `report_qor` (igual ao maior número de `max_capacitance` por cenário). Por cenário (ss / tt / ff): transição 528 / 371 / 46, capacitância 1351 / 1302 / 1222; muitas no limite (folga −0.00). Na rodada de 09/12 (5 fF) eram 1438. Zero cobrado no 06.4 (E03) |
+| 03.4 | cumprido: 0 VIOLATED em `03_timing_in2out.rpt`; menor folga 3.80 ns |
+| 03.5 | cumprido: `Hierarchical Cell Count: 1` e `grep -c '^module'` = 2 |
+| 03.6 | sem mudança no `03_synth.tcl` desde a conferência de 18/11 |
+| 03.7 | cumprido: Formality `fm_hvt_20261210-131921`, SUCCEEDED, 2243 pontos (113 portas, 2129 flip-flops, 1 latch), 0 falhas. Avisos de `synopsys_auto_setup` e de interpretação do RTL, como nas rodadas anteriores |
+| 03.8 | registrado: área 47741.458688, 12626 células (10496 combinacionais, 2130 sequenciais); potência tt (estimativa, sem atividade real) 5.11e+10 pW = 51,1 mW: interna 3.86e+08, chaveamento 5.03e+10, vazamento 4.32e+08 pW (unidade pelo `report_units`) |
+| 03.9 | cumprido: 1 `CGLPPRX2_HVT` na netlist, o do RTL |
+
 ## Etapa 04 — floorplan
 
 | # | Critério | Como conferir |
