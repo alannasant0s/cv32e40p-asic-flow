@@ -26,4 +26,14 @@ proc bloco {id} {
     uplevel #0 [list source -echo -verbose $tmp]
     puts "\n========== fim do bloco $id ==========\n"
 }
-puts "Comando 'bloco' carregado. Exemplo: bloco 1.1"
+proc abrir {rodada nome_bloco} {
+    if {![file isdirectory runs/$rodada/cv32e40p_lib]} {
+        error "Nao achei runs/$rodada/cv32e40p_lib. Confira o nome com: exec ls runs"
+    }
+    uplevel #0 [list set RUN_DIR runs/$rodada]
+    uplevel #0 {source tool_data/fc/00_tech_setup.tcl}
+    uplevel #0 [list open_lib runs/$rodada/cv32e40p_lib]
+    uplevel #0 [list open_block $nome_bloco]
+    puts "Aberto: runs/$rodada, bloco $nome_bloco"
+}
+puts "Comandos carregados: 'bloco' (ex.: bloco 7.1) e 'abrir' (ex.: abrir pnr_hvt_20261210-130417 cv32e40p_top_place)"

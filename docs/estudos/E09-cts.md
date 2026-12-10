@@ -1,7 +1,7 @@
 # E09 — Restrições da árvore de clock (CTS)
 
 **Pergunta:** que restrições a árvore de clock precisa ter antes de rodar o `07_cts.tcl`?
-**Nível:** avançada (pergunta ao professor, com o estudo)
+**Nível:** avançada (decisão da dupla com estudo e rodada, ADR-018)
 **Situação:** aberto. **Fazer antes do 07.**
 
 ## Por que este estudo existe
@@ -22,6 +22,15 @@ O `07_cts.tcl` roda o `clock_opt` **sem nenhuma restrição** de árvore:
 Sem essas restrições, a ferramenta pode construir uma árvore com skew alto
 demais para um clock de 8 ns, e o hold e o setup pioram depois do CTS. Este
 estudo define, com fonte, as restrições e os valores a propor ao professor.
+
+## Projeto base (conferido em 2026-12-10)
+
+O upstream (`third_party/cv32e40p`) não tem nada de fluxo físico: o único
+arquivo de constraints é o SDC de exemplo da síntese (período e atrasos de
+E/S). Não há alvo de skew, latência, transição de clock, regra de roteamento
+nem incerteza. O ponto de partida do CTS é, então, o padrão da ferramenta
+(`clock_opt` sem restrições, como o `07_cts.tcl` faz hoje): rodar, medir
+(passo 2) e só então decidir o que restringir.
 
 ## O que precisamos saber
 
