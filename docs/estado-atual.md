@@ -35,8 +35,8 @@ marcá-la como aceita (próximo passo 1).
 | Item | Valor | Critério |
 |---|---|---|
 | Setup ss / tt / ff | +0.148772 / +2.008837 / +3.804118 ns, NVE 0 | 03.1 cumprido |
-| Hold ff / ss / tt | −0.002545 (1) / +0.231371 / +0.098625 ns | 03.2 relatado |
-| Violações elétricas (capacitância ss / tt / ff) | 1351 / 1302 / 1222 redes | 03.3 relatado (zero no 06) |
+| Hold ff / ss / tt | −0.002545 (1) / +0.231371 / +0.098625 ns | 03.2 relatado e explicado (E07) |
+| Violações elétricas (capacitância ss / tt / ff) | 1351 / 1302 / 1222 redes | 03.3 relatado e explicado (E03; zero no 06) |
 | Entrada → saída | 0 violações, menor folga 3.80 ns | 03.4 cumprido |
 | Formality | SUCCEEDED, 2243 pontos, 0 falhas | 03.7 cumprido |
 | Área, células, potência tt | 47741.46, 12626, 51,1 mW (estimativa) | 03.8 registrado |
@@ -51,7 +51,15 @@ Leitura dos números:
   (`if_stage_i/aligner_i/pc_q_reg[30]`). A síntese ainda não tem fios
   reais: acompanhar no 06.
 - O hold do ff (−0.0025 ns, `alu_div_i/Cnt_DP_reg[0]` ligado nele mesmo)
-  está dentro do limite de −0,01 ns e é corrigido de verdade no 07 (E07).
+  está dentro do limite de −0,01 ns. Vem inteiro da incerteza de hold de
+  0.10 ns: sem ela, a folga seria de cerca de +0.10 ns. Corrigido de verdade
+  no 07 (E07).
+- Violações elétricas: das 1351 do ss, só 16 passam do limite por até
+  0,1 fF; 651 passam por mais de 10 fF. As piores são sinais de controle
+  com fanout de 33 a 74 (por exemplo `pc_set`, `useincr_addr_ex`): falta
+  árvore de buffers, que o `initial_drc` monta no 06. **O critério 06.4
+  (zero no placement) é o teste decisivo** da proposta do E03, e o professor
+  pode questionar o número na síntese (R11).
 - O que fez o setup fechar: a carga de saída do SDC passou de 5 para 1 fF
   (R18, ADR-007). A `OA22X1_HVT` que dirige `instr_addr_o[4]` foi de 0.44
   para 0.31 ns; na rodada de 09/12 (5 fF) o ss estava em −0.021745 ns.
@@ -64,9 +72,12 @@ dessas premissas ainda falta e o professor pode perguntar por ela.
 ## Próximo passo
 
 1. **Revisão da dupla (antes do floorplan).** O Apolonio dá `git pull`, lê
-   `docs/criterios-aceite.md` (rodada `pnr_hvt_20261210-130417`) e os dois
-   explicam, sem ler: o pior caminho de setup, o hold do ff (E07) e as 1351
-   redes (E03). Se os dois concordarem, marcar a síntese como aceita.
+   `docs/criterios-aceite.md` (rodada `pnr_hvt_20261210-130417`), o E07 e o
+   E03 (leituras de 10/12, conclusões em rascunho) e os dois explicam, sem
+   ler: o pior caminho de setup, o hold do ff e as 1351 redes. Se os dois
+   concordarem, marcar a síntese como aceita.
+   Relatório de entrega em rascunho: `docs/entrega-sintese.md` (completar os
+   prints e a lista final).
 2. **Levar ao professor** (com os números desta rodada):
    - confirmar o `set_load` de 1 fF e o que ele quis dizer sobre a
      capacitância máxima (R18);

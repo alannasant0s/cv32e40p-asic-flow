@@ -2,7 +2,7 @@
 
 **Pergunta:** por que a síntese pode terminar com violações de transição e capacitância, e em que etapa elas devem ser corrigidas?
 **Nível:** avançada. Onde termina a "síntese lógica" no nosso fluxo é uma pergunta ao professor, levando este estudo.
-**Situação:** aberto
+**Situação:** evidência da síntese anotada (rodada de 10/12); falta medir o 06 (passo 5) e a resposta do professor
 
 ## Por que este estudo existe
 
@@ -88,12 +88,39 @@ de uma porta lógica (827) ou o `Q` de um flip-flop (468). A pior é
 as piores são `mult_operand_a_ex[*]` (0,60 ns para 0,21 ns). Nenhuma rede
 de clock ou reset na lista.
 
+Rodada `pnr_hvt_20261210-130417` (10/12, Alanna; carga de saída 1 fF),
+`report_constraint -all_violators -max_capacitance -scenarios func_ss`:
+
+- Por cenário: capacitância ss 1351 / tt 1302 / ff 1222; transição ss 528 /
+  tt 371 / ff 46. As 1351 do ss são o "Nets with DRC Violations" do
+  `report_qor`.
+- Excesso sobre o limite, no ss: **16 redes até 0,1 fF, 684 entre 0,1 e
+  10 fF, 651 acima de 10 fF**. A hipótese de que a maioria seria marginal
+  está errada: quase metade passa com folga.
+- As 5 piores e o fanout de cada uma (passo 4):
+
+| Rede | Limite (fF) | Real (fF) | Fanout | Quem dirige |
+|---|---|---|---|---|
+| `core_i/N18016` | 16 | 91.18 | 72 | `A22644/Y` |
+| `core_i/ctmn_20418` | 8 | 81.75 | 65 | `ctmi_14925/Y` |
+| `core_i/phfnn_26967` | 32 | 98.33 | 74 | `phfnr_buf_21967/Y` (buffer já inserido) |
+| `core_i/useincr_addr_ex` | 16 | 82.33 | 33 | `id_stage_i/prepost_useincr_ex_o_reg/Q` |
+| `core_i/pc_set` | 16 | 78.69 | 59 | `ctmi_23542/Y` |
+
+- Exemplos do fim da lista: `mult_operand_a_ex[11]` e
+  `register_file_i/mem[9][12]`, fanout 3, excesso de centésimos de fF
+  (flip-flop X1 com a estimativa de fio).
+- Leitura: as piores são sinais de controle (por exemplo `pc_set`,
+  `useincr_addr_ex`) que vão para dezenas de entradas a partir de uma
+  célula só. Isso confirma a causa "falta árvore de buffers", que é o que o
+  `initial_drc` do 06 faz. O teste decisivo é o critério 06.4 (zero no 06).
+
 ## Resultado anotado
 
 | Etapa | Quem rodou | Transição ss / tt / ff | Capacitância ss / tt / ff | Redes únicas | Observação |
 |---|---|---|---|---|---|
 | 3.1 (initial_map) | | | | | |
-| 3.2 (logic_opto) | | | | | |
+| 3.2 (logic_opto), `pnr_hvt_20261210-130417` | Alanna | 528 / 371 / 46 | 1351 / 1302 / 1222 | 1351 | 651 redes acima de 10 fF de excesso; piores com fanout 33 a 74 |
 | 06 | | | | | |
 
 ## Conclusão

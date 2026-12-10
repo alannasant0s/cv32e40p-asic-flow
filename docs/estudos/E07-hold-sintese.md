@@ -2,7 +2,7 @@
 
 **Pergunta:** se a síntese mostrar hold um pouco negativo (por exemplo, no ff), isso é um erro?
 **Nível:** júnior
-**Situação:** aberto
+**Situação:** leitura do 03 feita (rodada de 10/12), conclusão em rascunho; falta conferir depois do 07 (passo 3)
 
 ## Por que este estudo existe
 
@@ -57,12 +57,28 @@ fluxo corrige depois do CTS.
 
 | Etapa | Quem rodou | Hold ss / tt / ff | Incerteza e hold time lidos | Clock ideal ou propagado? |
 |---|---|---|---|---|
-| 03 | | | | |
+| 03 (`pnr_hvt_20261210-130417`) | Alanna | +0.231371 / +0.098625 / −0.002545 | incerteza de hold 0.10; hold da biblioteca −0.02 (`SDFFARX1_HVT`) | ideal (`clock network delay (ideal)` 0.00) |
 | 07 | | | | |
+
+Pior caminho de hold no ff (rodada `pnr_hvt_20261210-130417`, 10/12,
+`report_timing -scenarios func_ff -delay_type min -nosplit`):
+`ex_stage_i/alu_i/alu_div_i/Cnt_DP_reg[0]` → ele mesmo, duas células: a
+saída `QN` do flip-flop (0.06) e uma `AO21X1_HVT` (0.03), chegada 0.08 ns.
+Tempo exigido: 0.00 (clock ideal) + 0.10 (incerteza de hold) − 0.02 (hold da
+biblioteca) = 0.08 ns. O `report_qor` dá −0.002545 ns: a diferença está
+abaixo do arredondamento do relatório de timing. É o mesmo caminho das
+rodadas de 17/11 e 09/12.
 
 ## Conclusão
 
-(preencher)
+(Rascunho da dupla, a revisar.) O caminho é um contador de 1 bit do
+divisor que se realimenta por uma única porta: é o caminho mais curto
+possível. Sem a incerteza, a folga seria de cerca de +0.10 ns, então a
+violação vem inteira da margem de 0.10 ns que o SDC põe antes do CTS, não
+do flip-flop. Como origem e destino são o **mesmo** flip-flop (mesmo pino
+de clock), a árvore de clock não pode criar skew entre eles; depois do
+CTS a incerteza de hold cai para 0.05 ns (`07_cts.tcl`), e a ferramenta
+corrige o que sobrar. Conferir no 07 (passo 3).
 
 ## Decisão
 

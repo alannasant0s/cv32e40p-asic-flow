@@ -71,8 +71,8 @@ SDC com atrasos de E/S a 20 % (ADR-007, 02/12) e carga de saída de 1 fF
 | Critério | Situação |
 |---|---|
 | 03.1 | **cumprido:** setup ss +0.148772, tt +2.008837, ff +3.804118 ns, NVE 0 nos três. Pior caminho ss: `alu_operand_b_ex_o_reg[4]` → `instr_addr_o[25]` (registrador → saída), +0.15 ns. Registrador → registrador mais justo visto no ss: +0.18 ns (`pc_q_reg[30]`), acompanhar no 06 |
-| 03.2 | relatado: ff −0.002545 ns (1 caminho: `alu_div_i/Cnt_DP_reg[0]` ligado nele mesmo, o mesmo caso de 17/11), ss +0.231371, tt +0.098625. Explicar no E07 |
-| 03.3 | relatado: 1351 redes no `report_qor` (igual ao maior número de `max_capacitance` por cenário). Por cenário (ss / tt / ff): transição 528 / 371 / 46, capacitância 1351 / 1302 / 1222; muitas no limite (folga −0.00). Na rodada de 09/12 (5 fF) eram 1438. Zero cobrado no 06.4 (E03) |
+| 03.2 | relatado e explicado: ff −0.002545 ns (1 caminho: `alu_div_i/Cnt_DP_reg[0]` ligado nele mesmo, o mesmo caso de 17/11), ss +0.231371, tt +0.098625. Chegada 0.08 = exigido 0.10 de incerteza − 0.02 de hold da biblioteca; sem a incerteza a folga seria de cerca de +0.10 (E07) |
+| 03.3 | relatado: 1351 redes no `report_qor` (igual ao maior número de `max_capacitance` por cenário). Por cenário (ss / tt / ff): transição 528 / 371 / 46, capacitância 1351 / 1302 / 1222; excesso no ss: 16 redes até 0,1 fF, 684 entre 0,1 e 10 fF, 651 acima de 10 fF. Causa: fanout alto (as 5 piores alimentam 33 a 74 entradas), sem árvore de buffers antes do placement. Na rodada de 09/12 (5 fF) eram 1438. Relatado e explicado; zero cobrado no 06.4 (E03) |
 | 03.4 | cumprido: 0 VIOLATED em `03_timing_in2out.rpt`; menor folga 3.80 ns |
 | 03.5 | cumprido: `Hierarchical Cell Count: 1` e `grep -c '^module'` = 2 |
 | 03.6 | sem mudança no `03_synth.tcl` desde a conferência de 18/11 |
