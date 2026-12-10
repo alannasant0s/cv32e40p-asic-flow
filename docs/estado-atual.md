@@ -85,8 +85,10 @@ dessas premissas ainda falta e o professor pode perguntar por ela.
    - os atrasos de E/S a 20 %: mostrar a proposta do E04 com fonte.
 3. **Estudo E08 (incerteza):** a orientação de 10/12 é usar uma incerteza
    folgada. Medir sem mudar o SDC (experimento no E08) antes de decidir.
-4. **Floorplan (`04`)**, depois do passo 1. Se for o Apolonio, numa branch
-   `apolonio/` com PR (ADR-017). Estudar E09 e E10 antes do 07 e do 08.
+4. **Floorplan (`04`) e alimentação (`05`):** em andamento (10/12). A Alanna
+   roda, a pedido do Apolonio (em aula), sobre a rodada
+   `pnr_hvt_20261210-130417`; ele confere depois. Estudar E09 e E10 antes
+   do 07 e do 08.
 
 Para rodar a síntese linha por linha: `docs/passo-a-passo-sintese.md`. Para
 rodar de uma vez: `fc_shell -file tool_data/fc/run_01_a_03.tcl > fc_hvt.log 2>&1`

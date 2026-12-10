@@ -349,8 +349,8 @@ scripts leem desse link:
 - **Fonte primária:** decisão de organização da dupla (não é decisão técnica
   do chip)
 - **Nível:** organização do repositório
-- **Decidido por:** Alanna Santos (dona do repositório). Apolonio Neto:
-  `TODO(verify)`: registrar aqui que ele leu e concorda
+- **Decidido por:** Alanna Santos (dona do repositório); Apolonio Neto
+  concordou em 2026-12-10 (recado à Alanna)
 - **Rascunhado com:** Claude Code
 
 Motivo: em dezembro, mudanças de SDC e de scripts chegaram à `main` sem a
