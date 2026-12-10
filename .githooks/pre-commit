@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Autores: Alanna Santos e Apolonio Neto. Projeto da dupla na residência CI Expert,
 # polo UFCG (trilha de Physical Design), 2026.
-# Hook de pre-commit: aplica a regra 1 do AGENTS.md.
+# Hook de pre-commit: aplica as regras 1 e 11 do AGENTS.md.
+#   - regra 11 (ADR-017): só a Alanna faz commit na main; os demais usam branch
 #   - rejeita arquivos em stage cuja extensão está na lista de bloqueio
 #     (dados de biblioteca / saída de ferramenta)
 #   - rejeita arquivos em stage maiores que MAX_BYTES (5 MB)
@@ -11,6 +12,20 @@
 set -euo pipefail
 
 MAX_BYTES=$((5 * 1024 * 1024))
+
+REVISORA="Alanna Santos"
+branch=$(git symbolic-ref --short -q HEAD || true)
+nome=$(git config user.name || true)
+if [[ "$branch" == "main" && "$nome" != "$REVISORA" ]]; then
+    cat >&2 <<MSG
+pre-commit: BLOQUEADO commit na main (regra 11 do AGENTS.md, ADR-017).
+  Leve as mudanças para uma branch (elas continuam no stage) e abra um PR:
+    git switch -c apolonio/<assunto>
+    git commit
+  NÃO use --no-verify.
+MSG
+    exit 1
+fi
 
 # Extensões comparadas sem distinção de maiúsculas com o fim do caminho.
 # .v .sv .sdc NÃO estão aqui de propósito: são código-fonte do projeto.

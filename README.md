@@ -12,9 +12,10 @@ trilha de Physical Design (2026).
 > *English summary:* RTL-to-GDSII implementation of the OpenHW CV32E40P RISC-V
 > core (RV32IMC) as a padless hard block, using Synopsys Fusion Compiler and the
 > SAED32 32 nm educational library (HVT cells), at 8 ns (125 MHz), analysed in
-> three PVT corners. Work in progress: RTL simulation and lint passed; first
-> logic synthesis run done (Formality equivalent) but not yet accepted (I/O
-> paths fail setup in ss/tt, pending advisor feedback); physical stages next. Each design decision is tied to a primary source and a written study
+> three PVT corners. Work in progress: RTL simulation and lint passed; logic
+> synthesis now meets setup in all three corners (Formality equivalent),
+> pending the authors' joint review and advisor confirmation of the I/O
+> constraints; physical stages next. Each design decision is tied to a primary source and a written study
 > (studies in progress), and every stage has numeric acceptance criteria. Documentation
 > is in Brazilian Portuguese.
 
@@ -29,21 +30,26 @@ cv32e40p (Solderpad Hardware License).*
 |---|---|
 | Simulação do RTL (VCS) e lint | **simulação passou (18/11/2026)**: "Hello World" e `EXIT SUCCESS` ([registro](docs/sim-vcs.md)); **lint passou (18/11/2026)**: 0 latches, todos os avisos justificados ([registro](docs/lint.md)) |
 | Biblioteca (NDM) e corners | **feita (17/11/2026)**: NDM da HVT com 0 erros, quatro corners ([registro](docs/rodadas/pnr_hvt_20261117-170523.md)); corners pelo databook da biblioteca (estudo E01, a concluir) |
-| **Síntese lógica** (scripts `01` a `03`) e Formality | **primeira rodada executada (17/11/2026), ainda não aceita.** Setup de entradas e saídas no ss e no tt fora do critério (estudo E04); violações elétricas relatadas e explicadas, com zero exigido no placement (estudo E03). Na reunião de 23/11/2026, o professor orientou refazer os atrasos de entrada e saída do SDC de acordo com o PDK da SAED32 (estudo E04); em 02/12/2026 a dupla passou esses atrasos para 20 % do período (ADR-007). **Segunda rodada (09/12/2026):** setup ss −0,022 ns (1 caminho, até `instr_addr_o[4]`), tt e ff com folga; Formality equivalente. Em 10/12/2026 a carga de saída do SDC baixou de 5 para 1 fF, por sugestão do professor (ADR-007, R18); rodada nova a fazer. Entrega prevista para o fim de novembro de 2026 |
+| **Síntese lógica** (scripts `01` a `03`) e Formality | **passa nos critérios da etapa 03 (rodada de 10/12/2026)**: setup fecha nos três corners, Formality equivalente; falta a revisão da dupla e confirmar com o professor as premissas de E/S do SDC ([registro](docs/rodadas/pnr_hvt_20261210-130417.md)). Histórico: **primeira rodada (17/11/2026), não aceita.** Setup de entradas e saídas no ss e no tt fora do critério (estudo E04); violações elétricas relatadas e explicadas, com zero exigido no placement (estudo E03). Na reunião de 23/11/2026, o professor orientou refazer os atrasos de entrada e saída do SDC de acordo com o PDK da SAED32 (estudo E04); em 02/12/2026 a dupla passou esses atrasos para 20 % do período (ADR-007). **Segunda rodada (09/12/2026):** setup ss −0,022 ns (1 caminho, até `instr_addr_o[4]`), tt e ff com folga; Formality equivalente. Em 10/12/2026 a carga de saída do SDC baixou de 5 para 1 fF, por sugestão do professor (ADR-007, R18); rodada nova a fazer. Entrega prevista para o fim de novembro de 2026 |
 | Floorplan, alimentação, placement, árvore de clock, roteamento, acabamento (`04` a `09`) | scripts prontos; rodam depois da síntese aceita, com os estudos E09 e E10 antes |
 
-### Primeira rodada da síntese (17/11/2026, HVT, 8 ns)
+### Síntese lógica atual (10/12/2026, HVT, 8 ns)
 
-Folgas em ns; entre parênteses, o número de caminhos violados.
+Folgas em ns; entre parênteses, o número de caminhos violados. SDC com
+atrasos de E/S a 20 % do período e carga de saída de 1 fF (ADR-007).
 
-| Corner | Setup | Hold | Registrador → registrador |
-|---|---|---|---|
-| ss 0,95 V 125 °C | −1,287 (1011) | +0,229 | +0,27 |
-| tt 1,05 V 25 °C | −0,130 (19) | +0,097 | +2,48 |
-| ff 1,16 V −40 °C | +0,762 | −0,003 (1) | +5,77 |
+| Corner | Setup | Hold |
+|---|---|---|
+| ss 0,95 V 125 °C | +0,149 | +0,231 |
+| tt 1,05 V 25 °C | +2,009 | +0,099 |
+| ff 1,16 V −40 °C | +3,804 | −0,003 (1) |
 
-Área de 51.644 µm², 14.759 células. Formality: 0 falhas. As violações de
-setup estão só nos caminhos de entrada e saída. Registro completo da rodada:
+Área de 47.741 µm², 12.626 células, potência estimada de 51,1 mW no tt.
+Formality: 2243 pontos, 0 falhas. Hold do ff dentro do limite do projeto
+(−0,01 ns), corrigido no CTS. 1351 redes com violação elétrica, corrigidas
+pela ferramenta no placement (estudo E03). Registro completo:
+[docs/rodadas/pnr_hvt_20261210-130417.md](docs/rodadas/pnr_hvt_20261210-130417.md).
+Primeira rodada (17/11, setup ss −1,287 ns):
 [docs/rodadas/pnr_hvt_20261117-170523.md](docs/rodadas/pnr_hvt_20261117-170523.md).
 
 Os resultados finais de cada etapa entram aqui quando ela passar nos
@@ -109,7 +115,7 @@ Num servidor com as ferramentas Synopsys e a SAED32 instaladas:
 ```bash
 git clone --recurse-submodules https://github.com/alannasant0s/cv32e40p-asic-flow.git
 cd cv32e40p-asic-flow
-git config core.hooksPath .githooks          # hook que barra arquivos do PDK
+git config core.hooksPath .githooks          # hooks: barram arquivos do PDK e commit/push na main sem revisão (ADR-017)
 source /Tools/synopsys-scripts/snps.sh       # carrega as ferramentas (ajuste ao seu servidor)
 local/setup_pdk_links.sh local/lista_pdk.txt # links da PDK em tech/, db/ e lef/ (rode antes com DRY=1)
 scripts/gen_filelist.sh --synthesis          # lista de arquivos do RTL

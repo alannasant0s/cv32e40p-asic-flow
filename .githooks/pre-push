@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Autores: Alanna Santos e Apolonio Neto. Projeto da dupla na residência CI Expert,
+# polo UFCG (trilha de Physical Design), 2026.
+# Hook de pre-push: aplica a regra 11 do AGENTS.md (ADR-017).
+#   - só a Alanna envia para a main; os demais enviam uma branch e abrem PR
+# Contornar com --no-verify é proibido pelas regras do projeto.
+set -euo pipefail
+
+REVISORA="Alanna Santos"
+nome=$(git config user.name || true)
+
+while read -r _local_ref _local_sha remote_ref _remote_sha; do
+    if [[ "$remote_ref" == "refs/heads/main" && "$nome" != "$REVISORA" ]]; then
+        cat >&2 <<MSG
+pre-push: BLOQUEADO push para a main (regra 11 do AGENTS.md, ADR-017).
+  Envie uma branch e abra um pull request para a Alanna revisar:
+    git switch -c apolonio/<assunto>
+    git push -u origin apolonio/<assunto>
+    gh pr create --base main --fill
+  NÃO use --no-verify.
+MSG
+        exit 1
+    fi
+done
+exit 0

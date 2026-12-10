@@ -24,6 +24,33 @@ Elas somam pessimismo. Num caminho de uns 7 ns, 5 % de derate são cerca de
 maior que a violação aceitável do projeto (menor que 0,01 ns). Margem não é
 erro, mas precisa ser escolhida de propósito e com justificativa.
 
+## Orientação recebida (2026-12-10)
+
+Conversa da Alanna: é bom usar uma incerteza de clock **grande**, para o
+projeto trabalhar dentro dela. A ideia: a incerteza tira tempo do período,
+então a síntese otimiza para um alvo mais apertado que o real. O que vier
+depois e não foi modelado agora (fios reais no 06, skew do CTS no 07,
+acoplamento no 08) come essa margem em vez de virar violação.
+
+O custo: mais células grandes (área e potência), e uma incerteza de hold
+maior também pede mais buffers de hold.
+
+Conta com a rodada `pnr_hvt_20261210-130417`: a incerteza de setup é
+subtraída inteira do tempo exigido, então, **sem reotimizar**, cada 0,01 ns
+a mais de incerteza tira 0,01 ns do WNS. Com 0,30 ns e WNS ss de +0.148772,
+a margem total do caminho crítico no ss é de cerca de 0,45 ns. Acima de uns
+0,45 ns de incerteza, o ss viola até a ferramenta reotimizar. Quanto ela
+recupera só uma rodada mostra.
+
+Antes de mudar o SDC (decisão avançada, regra 6), medir:
+
+1. Sem salvar o bloco: `set_clock_uncertainty -setup <valor> [get_clocks clk_i]`
+   em cada cenário (`current_scenario func_ss` etc.) e `report_qor -summary`,
+   para 0,30 / 0,40 / 0,50 ns. Confirma a conta acima.
+2. Se a dupla quiser uma incerteza maior: uma rodada 01→03 só com essa
+   mudança, comparando setup, área, células e potência com a de 10/12.
+3. Levar os números ao professor.
+
 ## O que precisamos saber
 
 - **OCV (variação no chip) e derate:** duas células iguais no mesmo chip não

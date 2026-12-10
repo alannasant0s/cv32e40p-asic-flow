@@ -340,3 +340,50 @@ scripts leem desse link:
   já estão no `.gitignore`, então eles nunca sobem.
 - Sem os links, os scripts param com "arquivo não encontrado".
 - A NDM continua gerada em `ndm_lib/` pelo `create_ndm.tcl` (não é link).
+
+---
+
+## ADR-017: A `main` só recebe o que a Alanna revisou
+
+- **Status:** vigente (2026-12-10)
+- **Fonte primária:** decisão de organização da dupla (não é decisão técnica
+  do chip)
+- **Nível:** organização do repositório
+- **Decidido por:** Alanna Santos (dona do repositório). Apolonio Neto:
+  `TODO(verify)`: registrar aqui que ele leu e concorda
+- **Rascunhado com:** Claude Code
+
+Motivo: em dezembro, mudanças de SDC e de scripts chegaram à `main` sem a
+outra pessoa revisar (por exemplo, os atrasos de E/S a 20 % sem estudo), e
+rodadas foram feitas com versões diferentes do fluxo. Com revisão antes do
+merge, cada número tem uma versão conhecida e conferida.
+
+Como funciona:
+
+1. O Apolonio começa sempre da `main` atualizada e cria uma branch:
+   ```bash
+   git switch main
+   git pull
+   git switch -c apolonio/<assunto>      # exemplo: apolonio/floorplan-04
+   ```
+2. Faz os commits nessa branch e envia:
+   ```bash
+   git push -u origin apolonio/<assunto>
+   gh pr create --base main --fill       # ou pelo site do GitHub
+   ```
+   O PR usa o modelo `.github/pull_request_template.md` (rodada, hash,
+   quem rodou, checklist).
+3. A Alanna lê o PR (`gh pr diff <número>`), pede correções se precisar e, se
+   estiver correto, faz o merge (`gh pr merge <número> --merge`). Só então a
+   mudança entra na `main`.
+4. Depois do merge, os dois fazem `git switch main && git pull`.
+
+Proteção:
+
+- `.githooks/pre-commit` recusa commit na `main` de quem não é a Alanna
+  (`git config user.name`), e `.githooks/pre-push` recusa push para a `main`.
+  Os dois valem nos clones com `git config core.hooksPath .githooks`.
+- Os hooks rodam só no computador de cada um. A proteção de verdade é a regra
+  de proteção da `main` no GitHub (exigir PR com aprovação), configurada pela
+  dona do repositório (`TODO(verify)`: ativada ou não).
+- Agentes de IA seguem a regra 11 do `AGENTS.md`.

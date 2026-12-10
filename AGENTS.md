@@ -31,6 +31,7 @@ Leia nesta ordem:
 8. **Experimento da IA não é resultado.** O número vale quando a dupla roda bloco a bloco e entende.
 9. **Material de terceiros:** não copie scripts de exemplo do curso nem conteúdo de arquivos do PDK (`.lib`, `.lef`, `.tf`, runsets) para documentos ou conversas com IA.
 10. Ações destrutivas (apagar, reescrever histórico, force push, sobrescrever rodada) precisam do OK explícito dos autores.
+11. **A `main` só recebe o que a Alanna revisou** (ADR-017). O Apolonio, ou um agente trabalhando com ele, nunca faz commit nem push na `main`: cria uma branch `apolonio/<assunto>` a partir da `main` atualizada, faz push dela e abre um pull request (`gh pr create --base main`). A Alanna revisa e faz o merge se estiver correto. O agente confere quem está usando com `git config user.name` antes de qualquer commit. Os hooks `.githooks/pre-commit` e `.githooks/pre-push` aplicam a regra; nunca contorne.
 
 ## Acordo de trabalho
 
