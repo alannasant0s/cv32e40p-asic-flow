@@ -17,7 +17,7 @@ uma pesa.
 | Incerteza de setup / hold depois do CTS | 0,15 / 0,05 ns | `07_cts.tcl`, bloco 7.2 |
 | Transição do clock ideal | 0,10 ns | SDC |
 | Transição nas entradas | 0,10 ns | SDC |
-| Carga nas saídas | 5 fF | SDC |
+| Carga nas saídas | 1 fF (até 2026-12-10: 5 fF; unidade pelo `report_units`) | SDC, ADR-007 (R18) |
 
 Elas somam pessimismo. Num caminho de uns 7 ns, 5 % de derate são cerca de
 0,35 ns; com os 0,30 ns de incerteza, são uns 0,65 ns de margem. Isso é muito

@@ -12,7 +12,7 @@ set CLK_UNC_HOLD  0.10
 set CLK_TRAN      0.10
 
 set IN_TRAN  0.10
-set OUT_LOAD 5
+set OUT_LOAD 1
 
 set in_delay_irq          [expr $CLK_PERIOD * 0.20]
 set out_delay_irq         [expr $CLK_PERIOD * 0.25]

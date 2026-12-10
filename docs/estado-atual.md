@@ -6,9 +6,76 @@ polo UFCG (trilha de Physical Design), 2026.
 **Leia isto primeiro ao retomar o trabalho** (pessoa ou IA). Atualize no fim de
 cada sessão, no mesmo commit das mudanças.
 
-Última atualização: 2026-12-03.
+Última atualização: 2026-12-10.
+
+## Mudança de 2026-12-10: carga de saída do SDC (5 → 1 fF)
+
+- Decisão da dupla, seguindo a sugestão do professor em 04/12 (R18, relato
+  de memória da Alanna, a confirmar com ele): `OUT_LOAD` (`set_load` em
+  todas as saídas) de 5 para 1. Unidade da biblioteca: fF (`report_units`
+  na rodada `pnr_hvt_20261209-110607`). Registro na ADR-007.
+- Mantido: nenhum `set_max_capacitance`. Um limite mais apertado aumentaria
+  as violações elétricas enquanto a síntese parar no `logic_opto` (E03).
+- Conferido no histórico: o Apolonio mudou no SDC só os quatro atrasos de
+  E/S (`c193d9d`). Incerteza, transições e carga **não vêm do SDC do
+  upstream**: entraram no nosso primeiro commit (`f6d6c74`), sem fonte.
+- Motivo esperado: no pior caminho de setup ss da rodada de 09/12, a última
+  célula antes de `instr_addr_o[4]` é uma `OA22X1_HVT` (0,44 ns), que
+  dirige a carga de saída. O efeito real sai da rodada nova.
+
+## Auditoria do repositório (2026-12-09)
+
+- O Apolonio compartilhou um print da rodada `pnr_hvt_20261202-155914`, que
+  chegou ao CTS. O print mostra `report_qor`: setup ff +3,82 ns, ss +0,49 ns,
+  tt +2,15 ns, com NVE zero nos três corners. Esses valores passam o limite
+  de setup WNS > −0,01 ns, sujeitos à conferência do relatório completo e da
+  configuração usada nessa rodada.
+- No hold, o print mostra ss +0,23 ns e tt +0,10 ns; ff aparece como −0,00 ns
+  com NVE 1. A saída está arredondada e não permite confirmar o critério de
+  WNS > −0,01 ns com três casas decimais. Conferir o `report_qor` com
+  `-significant_digits 3` e o relatório detalhado de hold do ff.
+- O resumo mostra 8 redes com DRC violations. O `check_pg_drc` sem erros no
+  mesmo print é uma verificação de DRC da rede de alimentação e não basta para
+  confirmar o critério 07.3 de zero violações elétricas. Conferir o relatório
+  detalhado de violações elétricas da etapa 07.
+- Os relatórios brutos não estão neste clone; por enquanto, a evidência desta
+  rodada é o print recebido. Ainda é necessário conferir o hash/configuração
+  usado, os relatórios completos e os critérios 07.1 a 07.4 antes de marcar
+  CTS como aceita. O resultado de CTS também não substitui a verificação de
+  timing nas etapas posteriores de roteamento e sign-off.
 
 ## Onde estamos
+
+### Rodada atual de síntese (2026-12-09)
+
+Rodada `pnr_hvt_20261209-110607`, executada pela Alanna no servidor. O hash do
+Git usado ainda precisa ser anotado (`TODO(verify)`).
+
+- Blocos 3.3–3.5 executados. Área total reportada: 47453.767680; 12471 células
+  (10341 combinacionais e 2130 sequenciais). A netlist tem 2 módulos e contém
+  o clock gate do RTL (`sleep_unit_i/core_clock_gate_i/u_icg`,
+  `CGLPPRX2_HVT`).
+- QoR de seis dígitos: setup ff +3.804988 ns, ss −0.021745 ns (NVE 1), tt
+  +1.901988 ns; hold ff −0.003303 ns (NVE 1), ss +0.227829 ns, tt +0.096673 ns.
+  Há 1438 nets com DRC violations no resumo. Setup ss não atende ao critério
+  03.1; não avançar ao floorplan.
+- O pior caminho de setup ss apresentado termina em `instr_addr_o[4]`: chegada
+  6.12 ns, requerido 6.10 ns, slack −0.02 ns no report arredondado. O trecho
+  mostra `alu_operand_b_ex_o_reg[4]` no início do caminho e atraso externo de
+  saída de 1.60 ns. Estudar E04 antes de considerar qualquer mudança no SDC.
+- O pior caminho de hold ff é `alu_div_i/Cnt_DP_reg[0]` para ele mesmo, via
+  `AO21X1_HVT`; o report de timing arredonda o slack para −0.00 ns, enquanto o
+  QoR registra −0.003303 ns. Relatar e explicar conforme 03.2/E07.
+- Formality da rodada `fm_hvt_20261209-125811`: **Verification SUCCEEDED**,
+  2243 pontos aprovados e zero falhas. O `status.rpt` registra `synopsys_auto_setup`
+  habilitado e as premissas do Auto Setup Summary; também alerta que houve
+  mensagens de interpretação do RTL, que ainda precisam ser identificadas no
+  log completo.
+- `write_sdc` avisou que multiply cell/net derates não são exportados no SDC.
+  Registrar essa limitação ao usar o arquivo exportado.
+- Ainda falta analisar os detalhes por corner dos relatórios de violações
+  elétricas, caminhos entrada→saída, potência e clock gating, e registrar o
+  Auto Setup Summary junto aos demais dados da rodada.
 
 - **Alanna, leia: mudanças de 2026-12-02/03 (Apolonio).**
   1. **Atrasos de E/S do SDC mudaram** (decisão da dupla, ADR-007 em
@@ -72,23 +139,21 @@ cada sessão, no mesmo commit das mudanças.
 
 ## Próximo passo
 
-1. **Apolônio:** clonar o repositório novo e reproduzir a rodada pelo
-   `docs/passo-a-passo-sintese.md` (cada bloco tem os números de 17/11 para
-   comparar).
-2. **Mensagem ao professor enviada (2026-11-18)**, com os prints do resumo de
-   timing e da folga registrador → registrador. Perguntas: manter ou mudar os
-   atrasos de entrada e saída (E04) e onde corrigir as violações elétricas
-   (E03). **Reunião em 23/11:** atrasos de E/S a refazer de acordo com o
-   PDK da SAED32 (R17). Próximo: estudo E04, seção "Orientação do professor
-   (23/11)": achar no PDK o que define o tempo de quem fica fora do bloco,
-   propor os valores com fonte e mostrar à dupla antes de mudar o SDC.
-   `TODO(verify)`: o que ele disse sobre E03, E08 e TIEH/TIEL.
-3. Conferências de 18/11 feitas (03.5, 03.6, 03.7 cumpridos; potência nos
-   três corners). Etapa 2 concluída (18/11): simulação e lint passaram (`docs/sim-vcs.md`,
-   `docs/lint.md`).
-4. Pendência pequena da rodada de 17/11: conferir o DMM-116 ("1 mismatches")
-   com `report_design_mismatch` no bloco `cv32e40p_top_syn` (registro da
-   rodada, fim da seção de conferências).
+0. **Rodada nova com `OUT_LOAD 1`:** `git pull` no servidor e anotar o hash;
+   rodar 01→03 numa pasta nova e depois o Formality; comparar com a
+   `pnr_hvt_20261209-110607` (`report_qor -summary -significant_digits 6` e
+   `report_timing -scenarios func_ss -to [get_ports instr_addr_o[4]]`). Se o
+   setup ss passar do critério 03.1, seguir com os itens abaixo nessa rodada
+   nova. Se não passar, não mexer em mais nada no SDC: estudar E04.
+1. Conferir e registrar, na rodada `pnr_hvt_20261209-110607`, os relatórios
+   detalhados `03_violacoes_eletricas.rpt`, `03_timing_in2out.rpt`,
+   `03_power_tt.rpt` e `03_clock_gating.rpt`; explicar os resultados conforme
+   os estudos E03, E04, E06 e E07.
+2. Registrar o hash do Git do servidor e as mensagens de interpretação RTL do
+   log da execução Formality `fm_hvt_20261209-125811`.
+3. Não avançar ao floorplan enquanto setup ss estiver em −0.021745 ns, abaixo
+   do critério 03.1. Qualquer alteração no atraso de saída exige estudo E04 e
+   decisão da dupla.
 
 Em paralelo:
 
@@ -118,6 +183,7 @@ Depois: etapas 1 (entender o processador) a 6 (entrega da síntese).
 | Corners (ss 0,95 V) | aplicado; a dupla prova no estudo E01 | ADR-006, E01 |
 | Inserção automática de clock gating | desligada no `03` (bloco 3.0b, fonte: `man set_clock_gating_objects`); conferida na rodada de 17/11 (1 clock gate, o do RTL; 03.9 cumprido); falta entender a potência no E06 | ADR-009, E06 |
 | Atrasos de E/S do SDC | professor (23/11): refazer e adequar ao PDK da SAED32 (R17); valores novos em estudo | ADR-007, E04 |
+| Carga de saída e capacitância máxima | `set_load` 5 → 1 fF (10/12, R18); confirmar com o professor o valor e o que ele quis dizer sobre a capacitância máxima | ADR-007, R18 |
 | Violações elétricas na síntese | proposta (relatar na síntese, zero no 06; critérios 03.3 e 06.4) enviada em 18/11; resposta em 19/11: o professor marcou reunião para segunda, 23/11, para esclarecer as perguntas | E03 |
 | Margens (derate, incerteza) | medir e perguntar ao professor | ADR-008, E08 |
 | TIEH/TIEL liberadas no `03` | levar como pergunta ao professor | ADR-010 |

@@ -151,7 +151,7 @@ módulos. Nos relatórios, dizer "flat abaixo do core_i".
 | Atrasos de E/S | como fração do período: entradas OBI 20 %, saídas OBI 20 %, IRQ 20 % entrada / 25 % saída, entradas quase estáticas e demais entradas 10 %, demais saídas 20 %, `core_sleep_o` 25 %. Decisão da dupla em 2026-12-02 (ver a tabela abaixo) |
 | Entradas quase estáticas | atraso de 10 %, sem `false_path` (continuam checadas) |
 | Incerteza do clock | antes do CTS: setup 0,30 ns, hold 0,10 ns; depois do CTS: 0,15 / 0,05 ns (`07_cts.tcl`) |
-| Ambiente | transição de entrada 0,10 ns; carga de saída 5 fF; transição do clock ideal 0,10 ns |
+| Ambiente | transição de entrada 0,10 ns; carga de saída `set_load 1` = 1 fF (unidade da biblioteca: `report_units`, rodada `pnr_hvt_20261209-110607`); transição do clock ideal 0,10 ns. **Não vêm do SDC do upstream** (que não tem incerteza, transições nem carga): entraram no primeiro commit (`f6d6c74`) sem fonte |
 | Limites de transição e capacitância | os da biblioteca |
 | Modo | `set_case_analysis 0` em `scan_cg_en_i` |
 
@@ -172,6 +172,30 @@ Decisão nossa (Alanna Santos e Apolonio Neto), em resposta ao R17.
 
 - **Motivo:** valores escolhidos a dedo pela dupla (escolha própria), sem
   estudo nem fonte primária por enquanto; o E04 ainda não foi concluído
+- **Decidido por:** Alanna Santos, Apolonio Neto
+- **Rascunhado com:** Claude Code
+
+### Mudança de 2026-12-10: carga de saída
+
+Decisão nossa (Alanna Santos e Apolonio Neto), seguindo a sugestão do
+professor (R18).
+
+| Arquivo | Parâmetro | Antes (Git) | Agora | Impacto esperado |
+|---|---|---|---|---|
+| `constraints/cv32e40p_baseline.sdc` | `OUT_LOAD` (`set_load` em todas as saídas) | 5 fF | 1 fF | a célula que dirige cada saída enxerga menos carga: menos atraso nos caminhos que terminam em saída (o pior setup ss da rodada `pnr_hvt_20261209-110607` termina em `instr_addr_o[4]`, −0,021745 ns) e menos violações de capacitância nessas redes |
+
+- **Motivo:** o 5 não tinha fonte (não vem do upstream) e o professor o
+  achou alto demais (R18)
+- **Mantido:** nenhum `set_max_capacitance`; continuam os limites da
+  biblioteca. Um limite mais apertado aumentaria as violações elétricas
+  enquanto a síntese parar no `logic_opto` (E03)
+- **Unidade:** fF. `report_units` na rodada `pnr_hvt_20261209-110607`
+  (2026-12-10): "capacitance : 1.00fF", definida pela biblioteca
+- **Antes:** no pior caminho de setup ss dessa rodada, a última célula antes
+  de `instr_addr_o[4]` é uma `OA22X1_HVT` (atraso de 0,44 ns, chegada de
+  6,12 ns, exigido 6,10 ns). É ela que enxerga a carga de saída
+- **A conferir:** o efeito, comparando a rodada nova com a
+  `pnr_hvt_20261209-110607`
 - **Decidido por:** Alanna Santos, Apolonio Neto
 - **Rascunhado com:** Claude Code
 
