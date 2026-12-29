@@ -6,31 +6,28 @@ polo UFCG (trilha de Physical Design), 2026.
 **Leia isto primeiro ao retomar o trabalho** (pessoa ou IA). Atualize no fim de
 cada sessão, no mesmo commit das mudanças.
 
-Última atualização: 2026-12-10.
-
-## Apolonio, leia: regra nova do repositório (2026-12-10)
-
-A `main` agora só recebe o que a Alanna revisou (regra 11 do `AGENTS.md`,
-ADR-017). Trabalhe sempre numa branch e abra um pull request:
-
-```bash
-git switch main && git pull
-git switch -c apolonio/<assunto>
-# ... commits ...
-git push -u origin apolonio/<assunto>
-gh pr create --base main --fill
-```
-
-Os hooks recusam commit e push na `main` de quem não é a Alanna. Depois de
-`git pull`, confira que os hooks estão ativos: `git config core.hooksPath`
-tem que dar `.githooks`.
+Última atualização: 2026-12-29.
 
 ## Onde estamos
 
-**A síntese lógica passa nos critérios da etapa 03** na rodada
-`pnr_hvt_20261210-130417` (Alanna, hash `49b8947`, registro em
-`docs/rodadas/pnr_hvt_20261210-130417.md`). Falta a revisão da dupla para
-marcá-la como aceita (próximo passo 1).
+**A rodada atual, `pnr_hvt_20261210-130417`, vai da síntese (`03`) à árvore de
+clock (`07`).** O roteamento (`08`) é o próximo passo. Hash `49b8947`, registro
+em `docs/rodadas/pnr_hvt_20261210-130417.md`. Falta a revisão da dupla para
+marcar a síntese como aceita (próximo passo 1).
+
+Folgas depois da árvore de clock, em ns (as redes de dados ainda não foram
+roteadas, então os valores podem mudar no `08`):
+
+| Corner | Setup | Hold |
+|---|---|---|
+| ss | +0.493433 | +0.192962 |
+| tt | +2.487467 | +0.093973 |
+| ff | +3.975703 | +0.016427 |
+
+Skew global de até 0.19 ns (ss) e 1 rede com excesso de capacitância
+(0.10 fF). As etapas `04` a `07` estão detalhadas em "Próximo passo".
+
+### Síntese (`03`)
 
 | Item | Valor | Critério |
 |---|---|---|
@@ -71,11 +68,11 @@ dessas premissas ainda falta e o professor pode perguntar por ela.
 
 ## Próximo passo
 
-1. **Revisão da dupla (antes do floorplan).** O Apolonio dá `git pull`, lê
-   `docs/criterios-aceite.md` (rodada `pnr_hvt_20261210-130417`), o E07 e o
-   E03 (leituras de 10/12, conclusões em rascunho) e os dois explicam, sem
-   ler: o pior caminho de setup, o hold do ff e as 1351 redes. Se os dois
-   concordarem, marcar a síntese como aceita.
+1. **Revisão da síntese pela dupla (pendente).** Ler `docs/criterios-aceite.md`
+   (rodada `pnr_hvt_20261210-130417`), o E07 e o E03 (leituras de 10/12,
+   conclusões em rascunho). Os dois explicam, sem ler: o pior caminho de
+   setup, o hold do ff e as 1351 redes. Se concordarem, marcar a síntese como
+   aceita.
    Relatório de entrega em rascunho: `docs/entrega-sintese.md` (completar os
    prints e a lista final).
 2. **Professor:** ele não define os detalhes técnicos (R20, ADR-018); a
@@ -122,6 +119,8 @@ rodar de uma vez: `fc_shell -file tool_data/fc/run_01_a_03.tcl > fc_hvt.log 2>&1
   `pnr_hvt_20261210-130417` passa no 03.1. Regra de branches e PR
   (ADR-017). Floorplan e rede de alimentação na mesma rodada: 04 e 05
   cumpridos (core 68112.6 µm², 156 rows, 379 pinos; PG sem soltos e sem DRC).
+  Placement e árvore de clock na mesma rodada: setup e hold passam nos três
+  corners depois do `07`.
 - **2026-12-09:** rodada `pnr_hvt_20261209-110607` (Alanna, SDC com E/S a
   20 % e carga de 5 fF): setup ss −0.021745 ns (1 caminho, até
   `instr_addr_o[4]`), hold ff −0.003303 ns, 1438 redes com violação
@@ -157,7 +156,7 @@ rodar de uma vez: `fc_shell -file tool_data/fc/run_01_a_03.tcl > fc_hvt.log 2>&1
 | TIEH/TIEL liberadas no `03` | levar como pergunta ao professor | ADR-010 |
 | Relatórios e logs no Git | decidir se as rodadas oficiais entram | ADR-015 |
 | Proteção da `main` no GitHub | os hooks já aplicam a ADR-017; falta decidir se a Alanna ativa a proteção no GitHub | ADR-017 |
-| Restrições da árvore de clock | estudar antes do `07` | E09 |
+| Restrições da árvore de clock | linha de base feita sem restrições em 10/12; ADR-019 propõe manter assim | ADR-019, E09 |
 | Antena, densidade, LVS, pinos de alimentação | estudar antes do `08` | E10 |
 
 ## Perguntas ao professor
