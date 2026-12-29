@@ -1,4 +1,4 @@
-# CV32E40P - RTL ao GDSII utilizando SAED32
+# CV32E40P: do RTL ao GDSII na SAED32 (em andamento)
 
 Implementação física do processador RISC-V **CV32E40P** (OpenHW Group, RV32IMC)
 como bloco sem pads, com o **Synopsys Fusion Compiler** e a biblioteca
@@ -12,12 +12,10 @@ trilha de Physical Design (2026).
 > *English summary:* RTL-to-GDSII implementation of the OpenHW CV32E40P RISC-V
 > core (RV32IMC) as a padless hard block, using Synopsys Fusion Compiler and the
 > SAED32 32 nm educational library (HVT cells), at 8 ns (125 MHz), analysed in
-> three PVT corners. Work in progress: RTL simulation and lint passed; logic
-> synthesis now meets setup in all three corners (Formality equivalent),
-> pending the authors' joint review and advisor confirmation of the I/O
-> constraints; physical stages next. Each design decision is tied to a primary source and a written study
-> (studies in progress), and every stage has numeric acceptance criteria. Documentation
-> is in Brazilian Portuguese.
+> three PVT corners. Work in progress: RTL simulation, lint, logic synthesis
+> (Formality equivalent), floorplan, power grid, placement and a baseline clock
+> tree have been run; setup and hold are met in all three corners after CTS.
+> Routing is next. Documentation is in Brazilian Portuguese.
 
 ![Diagrama de blocos do CV32E40P](docs/img/cv32e40p_diagrama_blocos.png)
 
@@ -26,31 +24,36 @@ cv32e40p (Solderpad Hardware License).*
 
 ## Situação
 
+Rodada atual: `pnr_hvt_20261210-130417`, de 10/12/2026 ([registro completo](docs/rodadas/pnr_hvt_20261210-130417.md)).
+
 | Etapa | Situação |
 |---|---|
-| Simulação do RTL (VCS) e lint | **simulação passou (18/11/2026)**: "Hello World" e `EXIT SUCCESS` ([registro](docs/sim-vcs.md)); **lint passou (18/11/2026)**: 0 latches, todos os avisos justificados ([registro](docs/lint.md)) |
-| Biblioteca (NDM) e corners | **feita (17/11/2026)**: NDM da HVT com 0 erros, quatro corners ([registro](docs/rodadas/pnr_hvt_20261117-170523.md)); corners pelo databook da biblioteca (estudo E01, a concluir) |
-| **Síntese lógica** (scripts `01` a `03`) e Formality | **passa nos critérios da etapa 03 (rodada de 10/12/2026)**: setup fecha nos três corners, Formality equivalente; falta a revisão da dupla e confirmar com o professor as premissas de E/S do SDC ([registro](docs/rodadas/pnr_hvt_20261210-130417.md)). Histórico: **primeira rodada (17/11/2026), não aceita.** Setup de entradas e saídas no ss e no tt fora do critério (estudo E04); violações elétricas relatadas e explicadas, com zero exigido no placement (estudo E03). Na reunião de 23/11/2026, o professor orientou refazer os atrasos de entrada e saída do SDC de acordo com o PDK da SAED32 (estudo E04); em 02/12/2026 a dupla passou esses atrasos para 20 % do período (ADR-007). **Segunda rodada (09/12/2026):** setup ss −0,022 ns (1 caminho, até `instr_addr_o[4]`), tt e ff com folga; Formality equivalente. Em 10/12/2026 a carga de saída do SDC baixou de 5 para 1 fF, por sugestão do professor (ADR-007, R18); rodada nova a fazer. Entrega prevista para o fim de novembro de 2026 |
-| Floorplan, alimentação, placement, árvore de clock, roteamento, acabamento (`04` a `09`) | scripts prontos; rodam depois da síntese aceita, com os estudos E09 e E10 antes |
+| Simulação do RTL e lint | Feitos: `EXIT SUCCESS` na [simulação](docs/sim-vcs.md) e 0 latches no [lint](docs/lint.md) |
+| Síntese lógica | Setup atendido nos três corners; Formality com 2243 pontos e 0 falhas. Falta a revisão da dupla |
+| Floorplan | Feito: utilização de 70 % e 379 pinos posicionados |
+| Rede de alimentação | Feita: sem fios soltos e sem erros de DRC. Os pinos de alimentação do bloco ainda estão em estudo |
+| Placement | Feito: 0 violações de legalidade; 7 redes com excesso de capacitância |
+| Árvore de clock | Linha de base feita: setup e hold atendidos nos três corners; resta 1 rede com excesso de capacitância (16,10 fF, limite de 16 fF) |
+| Roteamento | Próxima etapa |
+| Acabamento e GDSII | A fazer |
 
-### Síntese lógica atual (10/12/2026, HVT, 8 ns)
+### Resultados depois da árvore de clock
 
-Folgas em ns; entre parênteses, o número de caminhos violados. SDC com
-atrasos de E/S a 20 % do período e carga de saída de 1 fF (ADR-007).
+Folgas em ns, com clock de 8 ns, atrasos de E/S a 20 % do período e carga de
+saída de 1 fF. As redes de dados ainda não foram roteadas, então os valores
+podem mudar na próxima etapa.
 
 | Corner | Setup | Hold |
 |---|---|---|
-| ss 0,95 V 125 °C | +0,149 | +0,231 |
-| tt 1,05 V 25 °C | +2,009 | +0,099 |
-| ff 1,16 V −40 °C | +3,804 | −0,003 (1) |
+| ss 0,95 V 125 °C | +0,493 | +0,193 |
+| tt 1,05 V 25 °C | +2,487 | +0,094 |
+| ff 1,16 V −40 °C | +3,976 | +0,016 |
 
-Área de 47.741 µm², 12.626 células, potência estimada de 51,1 mW no tt.
-Formality: 2243 pontos, 0 falhas. Hold do ff dentro do limite do projeto
-(−0,01 ns), corrigido no CTS. 1351 redes com violação elétrica, corrigidas
-pela ferramenta no placement (estudo E03). Registro completo:
-[docs/rodadas/pnr_hvt_20261210-130417.md](docs/rodadas/pnr_hvt_20261210-130417.md).
-Primeira rodada (17/11, setup ss −1,287 ns):
-[docs/rodadas/pnr_hvt_20261117-170523.md](docs/rodadas/pnr_hvt_20261117-170523.md).
+Área de 50.616 µm² e 13.611 células. A árvore de clock atende 2129 registradores
+e outros pontos de clock, com skew global de até 0,19 ns.
+
+As premissas de entrada e saída do SDC ainda estão em estudo
+([E04](docs/estudos/E04-orcamento-es.md)).
 
 Os resultados finais de cada etapa entram aqui quando ela passar nos
 critérios de aceite.
